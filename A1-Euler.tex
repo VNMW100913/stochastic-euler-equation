@@ -1,0 +1,2978 @@
+% !TeX program = pdflatex
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+
+\documentclass[letterpaper,11pt]{article}
+% --- preamble.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{indentfirst,microtype}
+\usepackage[hidelinks,bookmarksnumbered,unicode,hypertexnames=false]{hyperref}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{12pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\esssup}{\mathop{\mathrm{ess\,sup}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\De}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2,pdfsubject={Stochastic isentropic Euler equations}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape \shorttitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+\makeatother
+\newcommand{\papercontents}{%
+  \begingroup\small
+  \pdfbookmark[1]{Contents}{contents}
+  \tableofcontents
+  \endgroup\medskip}
+
+\newcommand{\papertitle}{Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line}
+\newcommand{\shorttitle}{Martingale entropy solutions on the line}
+\title{\bfseries\papertitle}
+\author{MZY} % Add the author names and affiliations here.
+\date{}
+\hypersetup{pdftitle={\papertitle},pdfauthor={}}
+
+\begin{document}
+\maketitle
+% --- abstract.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+
+\begin{abstract}
+We construct global finite-mass martingale entropy solutions of
+the one-dimensional isentropic Euler equations for every $\gamma>1$,
+with or without linear damping. We treat cylindrical Brownian and
+pure-jump L\'evy accelerations separately. For bounded initial density
+and gas velocity, one kinetic defect gives the balances for all
+generators with polynomially bounded curvature. The jump drift uses
+the full compensated Taylor remainder, allowing small jumps of
+infinite variation. We prove strong initial traces and closure of
+joint laws of states, drivers and defects under uniform moment
+bounds. We identify the energy condition for conditioning and
+concatenation at a deterministic time. For finite-energy data we
+obtain the balances for bounded curvature. We also construct
+reflection-symmetric solutions and solutions in invariant regions.
+For symmetric stable forcing of index $1<s<2$, positive exposure
+implies a terminal tail lower bound of order $y^{-s/p}$ for the
+entropy of even order $p$. Bounded response gives the matching
+upper bound. For spatially common deterministic response we compute
+the tail constant. Monotone weights in the mass variable detect
+impulses even when the total momentum vanishes.
+\end{abstract}
+\noindent\textbf{Keywords.} Isentropic Euler equations, Poisson random measure, cylindrical Brownian motion, kinetic entropy, compensated compactness, vacuum.
+
+\smallskip\noindent\textbf{Mathematics Subject Classification (2020).} 35R60, 35L65, 60H15, 76N15.
+\papercontents
+
+% --- sections/01.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 01  |  Introduction
+
+\section{Introduction}
+The stochastic momentum equation changes the velocity while leaving
+the density fixed at each impulse. This elementary observation permits
+one approximation scheme for both continuous and discontinuous forcing.
+The main difficulty is to pass to the limit in an entire family of
+entropy identities, including in regions where the limiting density
+vanishes. We keep the common kinetic defect in the formulation so that
+the resulting solutions can be tested against moving entropy generators.
+
+\subsection{The Cauchy problem}
+Let $\gamma>1$, $\theta=(\gamma-1)/2$, $\kappa=\theta^2/\gamma$,
+$\alpha\ge0$ and $m=\rho u$. Both problems on the line have the same mass equation
+\begin{equation}\label{sys}
+ \dd\rho+\partial_xm\,\dd t=0,\qquad U(0)=(\rho_0,m_0).
+\end{equation}
+In each of the following two Cauchy problems the momentum is
+driven by a single type of noise. The two existence assertions allow
+different stochastic bases.
+\paragraph{Cylindrical Brownian acceleration (B).}
+For independent real Brownian motions $W^k$ constituting a cylindrical
+Brownian motion $W$ on $\ell^2$, the equation is
+\begin{equation}\tag{B}\label{eqB}
+ \dd m+\partial_x(\rho u^2+\kappa\rho^\gamma)\,\dd t
+       =-\alpha m\,\dd t+\rho\sum_{k\ge1}B_k(t,x,\rho,u)\,\dd W^k .
+\end{equation}
+\paragraph{Pure-jump L\'evy acceleration (J).}
+Let $N$ be a Poisson random measure on time and a standard Borel
+mark space $Z$, of intensity $\dd t\,\nu(\dd z')$ with $\nu$ sigma finite.
+We allow $L^2(Z,\nu)$ of any dimension, including infinitely
+many active mark channels. Set $\widetilde N=N-\dd t\,\nu$.
+The equation is
+\begin{equation}\tag{J}\label{eqJ}
+ \dd m+\partial_x(\rho u^2+\kappa\rho^\gamma)\,\dd t
+       =-\alpha m\,\dd t+\int_Z\rho_- h(t,x,\rho_-,u_-,z')\,\widetilde N(\dd t,\dd z').
+\end{equation}
+In each case future increments of the driver are independent of
+the past in the solution filtration. All stochastic
+integrals are It\^o integrals with predictable pre-event values.
+For a general pressure law $a\rho^\gamma$,
+replace $x,u$ by $\sqrt{\kappa/a}\,(x,u)$, rescaling acceleration
+accordingly. On vacuum $m=0$ and the assigned value $u=0$ is immaterial.
+A factor $\rho$ in front of an observable means that the observable
+so weighted vanishes there.
+
+Our principal data are deterministic and satisfy
+\begin{equation}\label{data}
+ 0\le\rho_0\in L^1\cap L^\infty(\R),\quad
+ 0<M=\int\rho_0<\infty,\quad m_0=\rho_0u_0,\quad
+ \|u_0\|_{L^\infty(\rho_0\,\dd x)}<\infty .
+\end{equation}
+Unqualified spatial integrals are over the line. In particular there may be infinitely many components of the gas. Write
+\[
+ r=\rho^\theta,\quad \Lambda=1+|u|+r,\qquad U=(\rho,m).
+\]
+In \eqref{eqB} let $\HH=\ell^2$ and $b=B$. In \eqref{eqJ} let
+$\HH=L^2(Z,\nu)$ and $b=h$. The chosen map into $\HH$ is Borel
+and continuous on gas states for almost every $(t,x)$. We write
+$\|\cdot\|$ for the norm in the space in use. On $t\le T$ require
+only the corresponding line of
+\begin{equation}\label{growth}
+ \begin{cases}
+ \|B\|_{\ell^2}\le C_T\Lambda &\text{in B},\\
+ \|h\|_{L^2(\nu)}+\|h\|_{L^\infty(\nu)}\le C_T\Lambda &\text{in J}.
+ \end{cases}
+\end{equation}
+For J one may choose a jointly measurable representative of $h$ by
+local averages on a countable generating partition sequence on
+finite measure pieces. The bound in the mark variable is understood
+at each state, not outside one exceptional set for all states.
+The hypotheses allow infinitely many overlapping spatial modes
+in each problem and $\int|h|\,\dd\nu=\infty$ in J.
+
+Throughout, the exceptional set in $(t,x)$ for continuity and the
+norm bounds can be chosen independently of the gas state.
+On each finite mark piece the averaging maps above are Borel in
+the $L^2$ argument and the mark. Their pointwise limit, set to zero
+where it fails to exist, gives a representative for every $L^2$
+argument by convergence of conditional expectations. After substitution
+of a predictable state the resulting field is predictable with the
+spatial and mark variables adjoined. Fubini and compensation therefore
+permit state-dependent null sets in the mark variable. We fix the
+acceleration to be zero on vacuum whenever a representative there is
+needed.
+
+\paragraph{Infinite-dimensional L\'evy noise.}
+For a separable Hilbert space $E$, a L\'evy measure $\nu$ on
+$Z=E\setminus\{0\}$, and $h=\mathcal G(t,x,\rho,u)z'$,
+one obtains a linear coupling to the pure-jump martingale
+$\int_0^t\int_Z z'\,\widetilde N(\dd s,\dd z')$ when
+$\int_Z\|z'\|_E^2\,\dd\nu<\infty$ and the scalar response satisfies
+the bounds above. More
+generally the response can be nonlinear in a mark. For instance,
+with $\mathcal G$ a bounded linear functional depending continuously
+on the gas state and of norm $\le C_T\Lambda$, the saturated response
+$\mathcal G z'/(1+\|z'\|_E)$ satisfies \eqref{growth} in J,
+since $\int(1\wedge\|z'\|_E^2)\dd\nu<\infty$. Taking $Z$ to be a
+disjoint union of channel mark spaces also covers countably many
+independent jump drivers. Infinite activity and infinite spatial
+rank are separate properties. Section~\ref{examples} realizes both.
+A linear response to an unbounded stable jump falls outside
+\eqref{growth}. We treat this case in Section~\ref{sec:large},
+specifying separately how the large jumps enter the equation.
+
+\subsection{Background and proof strategy}
+The kinetic entropy family is due to Lions, Perthame and Tadmor
+\cite{LPT}. See also Lions, Perthame and Souganidis \cite{LPS} for
+deterministic existence and stability. Berthelin and Vovelle
+\cite[Theorem~2.1 and Remark~2.3]{BV} treated cylindrical forcing
+on the torus with high initial moments. They discussed the whole
+line and singled out L\'evy forcing as a further issue. Chen, Huang
+and Wang \cite[Section~7]{CHW} developed whole-line martingale
+entropy theory under Brownian forcing, including a discussion of
+vacuum at infinity in Remark~7.3. Their polytropic compactness
+criterion is the external PDE input here. We use it for both drivers
+after proving tightness of entropy productions for the chosen
+approximation. The Brownian existence results thus overlap with
+earlier work. We focus on finite mass, a common defect for the stated
+generator classes, and the treatment of jumps, including those
+whose first absolute moment near zero is infinite. Finite mass here
+can coexist with unit density on
+intervals of length $2^{-j}$ starting at the integers $j\ge1$, so a pointwise limit at infinity need not exist.
+For damped problems on compact spatial domains see
+\cite{KTT,DKTCT}.
+
+The difference between the Brownian and jump entropy laws is already
+visible in a single velocity update. Its first-order part contributes
+to the momentum. Its remainder enters the entropy drift. For symmetric
+vanishing impulses the remainder recovers one half of a second
+derivative times the quadratic variation. A physical jump can move
+the velocity across the entire support of a test, so its full
+Taylor remainder must be retained. The corresponding It\^o--L\'evy
+correction is familiar in scalar conservation laws \cite{BKM}.
+The gas system also requires compactness of the coupled mass and
+momentum and a sign condition for a whole family of entropies.
+
+We first describe the entropy pairs and the two forcing laws.
+Section~\ref{sec:split} chooses the homogeneous evolution measurably
+and defines the approximate processes. The deterministic construction
+is given in Lemma~\ref{godunov}, where its reflection property is
+also needed. Sections~\ref{sec:uniform} and~\ref{sec:compact} give
+uniform estimates and construct the joint law of state and driver.
+Section~\ref{sec:identify} identifies the stochastic integrals and
+recovers a common kinetic defect. Section~\ref{last} distinguishes the state traces from the values
+of the energy balance, proves the rule for moving tests and studies
+the closure of joint solution laws.
+We then pass to data of finite energy, study invariant regions,
+and extend the jump construction to marks with no upper size bound.
+
+\paragraph{Choice of solution class.}
+Theorems~\ref{main} and~\ref{mainJ} give separate existence results
+for the two drivers. If only the mechanical energy is initially finite,
+Section~\ref{finite} restricts the curvature of the entropy generators.
+For comparisons that need a uniform velocity bound, Corollary~\ref{bridge}
+specifies the additional compatibility conditions at the boundary of
+the invariant region. For unbounded impulses, Section~\ref{sec:large}
+uses localization. Propositions~\ref{stable:mom}
+and~\ref{stable:terminal} give the same sharp threshold for
+the maximal entropy and the entropy at a prescribed time.
+The second result uses weighted momenta to allow for cancellation
+of the total impulse.
+The terminal result concerns the entropy evaluated at the weak
+state trace. Corollary~\ref{stable:bounded} gives a two-sided tail
+estimate for bounded response, and Proposition~\ref{stable:common}
+computes its leading constant for common acceleration.
+
+\paragraph{Time representatives and solution laws.}
+The conservative state has a distributional trace at every time.
+The scalar entropy balances determine separate right-continuous
+representatives. Table~\ref{tracetable} and \eqref{strongcut} specify
+when the mechanical balance recovers strong one-sided state traces.
+Proposition~\ref{jointclosure} treats the joint laws of the state,
+driver and defect on a fixed time interval for the full polynomial
+class. Proposition~\ref{cutlaw} gives conditioning and concatenation
+at deterministic cuts where the right energy agrees with the state.
+Both propositions concern the full polynomial class under \eqref{growth}.
+
+\subsection{Entropy pairs}
+Put $\lambda=(3-\gamma)/(2(\gamma-1))>-1$ and let brackets denote expectation in $z\in[-1,1]$ with density $c_\lambda(1-z^2)^\lambda$, normalized to mass one. With $v=u+rz$, define
+\begin{equation}\label{pairs}
+ \eta_g=\rho\av{g(v)},\quad q_g=\rho\av{[(1-\theta)u+\theta v]g(v)},\quad
+ A_g=\rho\av{g'(v)},\quad C_g=\rho\av{g''(v)} .
+\end{equation}
+For convex $g$, $\eta_g$ is convex in the conservative variables.
+On gas, $A_g=\rho\partial_m\eta_g$ and
+$C_g=\rho^2\partial_{mm}\eta_g$, by differentiation at fixed $\rho$.
+For a line with conservative direction $(a,b)$ put $w=(b-ua)/\rho$.
+Along this line
+\[
+ v'=w+\theta rz a/\rho,\qquad
+ 2av'+\rho v''=\theta(1+\theta)rz a^2/\rho .
+\]
+Thus the part of the second variation involving $g'$ is
+$\theta(1+\theta)r a^2\av{z g'(v)}/\rho$.
+Using $\av{z f(z)}=(2\lambda+2)^{-1}\av{(1-z^2)f'(z)}$ gives
+\begin{equation}\label{hessian}
+ D^2\eta_g[(a,b),(a,b)]
+ =\rho\av{g''(v)\big[(w+\theta rz a/\rho)^2+
+             (\theta r a/\rho)^2(1-z^2)\big]} .
+\end{equation}
+For the flux relation in $(\rho,u)$ coordinates one needs
+$(q_g)_u=u(\eta_g)_u+\rho(\eta_g)_\rho$ and
+$(q_g)_\rho=u(\eta_g)_\rho+P'(\rho)(\eta_g)_u/\rho$,
+where $P(\rho)=\kappa\rho^\gamma$. The first follows directly.
+For the second use the same angular identity and
+$2\lambda+2=(1+\theta)/\theta$ to combine the terms with
+$z^2g'(v)$ and $(1-z^2)g'(v)$, using $P'(\rho)=\theta^2r^2$.
+
+Since $\av{z^2}=1/(2\lambda+3)=\theta/\gamma$, the generators $1$ and $v$ give mass and momentum. The generator
+$v^2/2$ gives the mechanical energy and its flux
+\[
+ e=\frac{\rho u^2}2+\frac{\kappa}{\gamma-1}\rho^\gamma,\qquad
+ q_{v^2/2}=u(e+\kappa\rho^\gamma).
+\]
+In particular, energy alone gives one test of a measure in velocity. It cannot impose the sign of that measure on all velocity intervals.
+
+For an increment $a$ of the gas velocity write
+\[
+ D_a g=\rho\av{g(v+a)-g(v)},\qquad R_a g=D_a g-a A_g .
+\]
+The nonlocal drift below integrates $R_hg$ as a unit. In general its
+two terms cannot be integrated separately.
+
+For the selected problem define the entropy drift $\mathcal A_g$ and
+martingale coefficient $\mathcal I_g$ by the corresponding row of the following array.
+\begin{equation}\label{rows}
+\begin{array}{c|cc}
+ &\mathcal A_g&\mathcal I_g\in\HH\\ \hline
+ \mathrm{B}&\tfrac12\|B\|^2 C_g&A_g B\\[2pt]
+ \mathrm{J}&\displaystyle\int_Z R_hg\,\dd\nu&z'\mapsto D_{h(z')}g .
+\end{array}
+\end{equation}
+For a square-integrable predictable process $f$ in $\HH$ let
+\[
+ \mathcal M_t(f)=
+ \begin{cases}
+ \sum_k\int_0^t f_k\,\dd W^k &\text{in B},\\
+ \int_0^t\int_Z f(z')\,\widetilde N(\dd s,\dd z') &\text{in J}.
+ \end{cases}
+\]
+We omit $t$ when integrating a compactly time-supported test over all time.
+\begin{definition}\label{solution}
+A finite-mass martingale LPT solution consists of a stochastic basis
+satisfying the usual conditions, the specified driver with independent
+future increments, adapted fields $U=(\rho,m)$ and the defect measure
+described below. In the space of distributions on $\R$, $\rho$ is
+continuous in time, while $m$ is continuous in B and c\`adl\`ag in J.
+We use the distributional trace as the state at a specified
+time, including at a stopping time. At every time the state has $\rho\ge0$, $\int\rho\,\dd x=M$ and $m=0$
+on vacuum. The initial state is $U_0$. Stochastic integrands use
+predictable spatial representatives of the left traces. The fluxes
+and drifts are locally integrable, and spatially tested martingale
+integrands are square integrable on finite time intervals.
+
+There is a nonnegative random Radon measure $\mu$ on
+$[0,\infty)\times\R^2_{x,\xi}$, finite with all polynomial velocity
+weights on finite strips, such that
+\begin{align}
+ &\iint\big[\eta_g\phi_t+q_g\phi_x+
+             (-\alpha u A_g+\mathcal A_g)\phi\big]\dd x\dd t
+       +\int\eta_g(U_0)\phi(0)\dd x\notag\\
+ &\qquad +\mathcal M\left(\int\phi\,\mathcal I_g\,\dd x\right)
+       =\int\phi(t,x)g''(\xi)\,\dd\mu .\label{entropy}
+\end{align}
+Here $\phi\in C_c^\infty([0,\infty)\times\R)$ and $g\in C^2(\R)$ with $|g''(\xi)|\le C(1+|\xi|)^N$ for some finite $N$. On one event of probability one the identities hold for all indicated tests, using a joint version of the stochastic work. The measure is adapted in the sense that its restriction through time $t$ is $\F_t$-measurable. The integrability required below is specified in Theorems~\ref{main} and~\ref{mainJ}.
+\end{definition}
+
+The corresponding kinetic formulation uses $\chi(\dd\xi)=\rho\,\operatorname{Law}_z(v)(\dd\xi)$ and $\sigma=(1-\theta)u+\theta\xi$. In distributions, with initial term understood,
+write $\tau_h\chi$ for translation by $h$ in velocity. Then
+\begin{equation}\label{kin}
+ \dd\chi+\partial_x(\sigma\chi)\dd t
+ =\alpha u\partial_\xi\chi\,\dd t-\partial_{\xi\xi}\mu+\dd\mathcal S .
+\end{equation}
+The local forcing in B has the form
+\[
+ \dd\mathcal S=-\partial_\xi\chi\, B\cdot\dd W
+            +\tfrac12\|B\|^2\partial_{\xi\xi}\chi\,\dd t .
+\]
+In J the velocity translations give
+\[
+ \dd\mathcal S=\int_Z(\tau_h\chi_--\chi_-)\widetilde N(\dd t,\dd z')
+   +\int_Z(\tau_h\chi-\chi+h\partial_\xi\chi)\dd\nu\,\dd t .
+\]
+Here $\chi_-$ is formed from the left state. With the moment estimates
+below one can recover \eqref{entropy} from this identity by multiplying
+the generator by a cutoff at $|\xi|\sim R$ and letting $R\to\infty$,
+using domination for the deterministic terms and the isometry for
+the work. In the bounded-curvature case the cutoff generators have
+uniformly bounded curvature, with flux dominated locally by
+$C\rho\Lambda^3$. Affine generators give both conservation laws
+including their sources.
+
+\subsection{Two existence theorems}
+For $L>0$ define $\K_L=\{(\rho,m):\rho\ge0,\ |m|+\rho^{1+\theta}\le L\rho\}$
+and $d=L-|u|-r$ on gas in $\K_L$. The optional boundary conditions are
+\begin{equation}\label{cone}
+ \begin{cases}
+ \|B\|\le C_T d &\text{in B},\\
+ \|h\|\le C_T d,\quad\|h\|_{L^\infty(\nu)}\le\eta d,\quad 0\le\eta<1 &\text{in J}.
+ \end{cases}
+\end{equation}
+
+The main results use the measurability and gas-state continuity
+specified before \eqref{growth}. The additional bounds in \eqref{cone}
+are used only in the assertions concerning $\K_L$.
+
+\begin{theorem}[Cylindrical Brownian motion]\label{main}
+Under \eqref{data} and the B condition of \eqref{growth}, for each
+$\alpha\ge0$ the system \eqref{sys}, \eqref{eqB} admits a global
+martingale LPT solution with continuous distributional paths.
+For every even $p\ge2$, $q\ge1$ and $T<\infty$,
+\begin{equation}\label{bound}
+ \E\left[\sup_{t\le T}\left(\int \rho\Lambda^p(t)\dd x\right)^q
+     +\left(\int_{[0,T]\times\R^2}(1+|\xi|)^{p-2}\dd\mu\right)^q\right]<\infty .
+\end{equation}
+There is no defect atom at zero. At $t=0$ the trace is strong almost surely in $L^1$ for $(\rho,m)$, in $L^\gamma$ for $\rho$, and in $L^2$ for $\sqrt{\rho}\,u$.
+If $U_0\in\K_L$ almost everywhere and the B condition of \eqref{cone}
+holds, one can choose a solution in $\K_L$ at all times, with
+$\mu$ supported in $|\xi|\le L$ and \eqref{entropy} valid for every
+$C^2$ generator.
+\end{theorem}
+
+\begin{theorem}[Pure-jump L\'evy noise]\label{mainJ}
+Under \eqref{data} and the J condition of \eqref{growth}, for each
+$\alpha\ge0$ the system \eqref{sys}, \eqref{eqJ} admits a global
+martingale LPT solution with continuous mass and distributional
+momentum paths that are right-continuous with left limits.
+It satisfies \eqref{bound} and has the strong initial traces stated in
+Theorem~\ref{main}. At every atom $(t,z')$ of $N$,
+\begin{equation}\label{atom}
+ m(t)-m(t-)=\rho(t-)\,h(t,\cdot,\rho(t-),u(t-),z')
+ \quad\text{in distributions},
+\end{equation}
+and there are no other momentum jumps. The kinetic defect has
+no atom in time at any Poisson point or at zero.
+If $U_0\in\K_L$ almost
+everywhere and the J condition of \eqref{cone} holds, there is a
+solution in $\K_L$ at every time with $\mu$ supported in $|\xi|\le L$
+and \eqref{entropy} valid for every $C^2$ generator.
+\end{theorem}
+
+The state bounds also hold for left traces where defined. For the
+power $\rho\Lambda^p$ one may use the equivalent convex moment
+$\eta_{g_p}$ introduced in Section~\ref{sec:uniform}, first at right
+traces and then by weak lower semicontinuity from below. All polynomial
+bounds and all trace assertions can be imposed on a common event by
+using integer horizons and countably many even powers.
+Measurability of the time supremum in \eqref{bound} follows also
+directly. The integrand is the perspective $\rho(y/\rho)^p$ at
+$y=\rho+|m|+\rho^{1+\theta}$. It is convex and lower semicontinuous
+with the vacuum convention, because the perspective is increasing
+in $y\ge0$. One can thus take rational times together with the endpoint.
+
+We call $\K_L$ the invariant cone in reference to the velocity
+constraint. As a subset of the conservative state plane it is a
+compact convex region, not a cone under dilation. The proof also
+permits unbounded data for either theorem if $\int\rho_0\Lambda_0^p<\infty$ for every even $p$, as explained in Section~\ref{examples}. The construction gives
+existence in law. It does not assert pathwise uniqueness or existence
+on a preassigned stochastic basis.
+
+\paragraph{Which estimates survive weaker assumptions?}
+The generator class depends on the data, and the probability moments
+also depend on the tail of the mark law. In the following table,
+a bound on curvature refers to $g''$ and the moment assertions concern
+finite time intervals.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.30\linewidth}p{.27\linewidth}p{.345\linewidth}@{}}
+\toprule
+Setting & Generator class & State and defect bounds\\
+\midrule
+\eqref{data}, \eqref{growth} in B or J
+  & Polynomial curvature growth & All finite moments in \eqref{bound}\\[3pt]
+Invariant region, Corollary~\ref{bridge}
+  & All $C^2$ generators & Bounded state, compact velocity support of the defect\\[3pt]
+Finite energy, Theorem~\ref{energy}
+  & Bounded curvature & All finite moments in \eqref{ene}\\[3pt]
+Large marks, Theorem~\ref{large}
+  & Polynomial curvature growth & Pathwise bounds. For stable noise see Propositions~\ref{stable:mom} and~\ref{stable:terminal}\\
+\bottomrule
+\end{tabular}
+\end{center}
+% --- sections/02.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 02  |  Homogeneous segments and random increments
+
+\section{Homogeneous segments and random increments}\label{sec:split}
+\subsection{A Borel choice of homogeneous evolution}
+\begin{lemma}[Measurable homogeneous evolution]\label{selection}
+For each $L>0$ there is a Borel choice of a global bounded homogeneous
+entropy solution for finite-mass data in $\K_L$. It preserves the cone
+and the mass, has weakly continuous conservative traces and preserves
+reflection symmetry of the data. For every convex $g$ the spatially
+integrated entropy has a nonincreasing representative bounded by its
+initial value. The entropy inequalities with initial term hold up to
+almost every terminal time with the actual terminal state.
+\end{lemma}
+\begin{proof}
+Use the deterministic approximation of Lemma~\ref{godunov} below
+with mesh $2^{-n}$ and a fixed admissible ratio of time step to mesh.
+For every fixed datum the sequence is relatively compact in the
+Polish space $E=L^1_{\loc}([0,\infty)\times\R;\R^2)$, and every
+limit is a homogeneous solution. Each approximation is a Borel
+map from the Borel set of admissible data in $L^1_{\loc}$ into $E$.
+The pointwise constraint is closed there, and the mass on that
+constraint is the increasing limit of integrals on bounded intervals.
+Cell averages are Borel. The middle density is a zero of
+a strictly monotone continuous function when it exists, hence is
+Borel by rational bracketing. The self-similar fans use the inverses
+of monotone characteristic speeds, with the vacuum state set to
+$(0,0)$. Cell integration and countable iteration preserve measurability.
+
+Fix a complete compatible metric and a countable dense set of centers
+in $E$. Starting with all indices, at step $i$ keep the indices from
+the preceding step in the first ball of radius $2^{-i}$ containing
+infinitely many of them. Such a ball exists by relative compactness.
+The tests for infinitely many indices are countable Borel operations.
+Choose the first retained index above the previous choice. This gives
+a Borel Cauchy subsequence, hence a Borel limit. If the datum is fixed
+by $(\rho(x),m(x))\mapsto(\rho(-x),-m(-x))$, every approximation and
+therefore this limit is fixed as well.
+
+The equations give a continuous representative in
+$H^{-3}_{\loc}(\R)$, including at zero, by the bounded fluxes.
+It is recovered measurably by forward time averages. Spatial
+mollification of this path recovers its $L^1_{\loc}$ slices as Borel
+functions of the data and time. The closed convex cone passes to all
+traces by local weak compactness. Testing mass with smooth backward
+cones of speed $L$ bounds the mass by its initial value. Exhaustion
+using $|m|\le L\rho$ now gives equality. For convex $g$, use
+$|\eta_g|+|q_g|\le C_{g,L}\rho$ and spatial cutoffs to obtain the
+global assertion. Terminal cutoffs give the assertion at common
+Lebesgue times, using local $L^1$ Lebesgue differentiation of the
+state and a countable dense family of tests.
+For a finite convex generator one can first convolve in velocity
+and then use uniform convergence on the bounded kinetic range.
+The comparison of signed productions below is used only for
+generators with bounded curvature on that range.
+\end{proof}
+
+On a homogeneous segment write $d_g$ for the negative distributional
+divergence of the entropy current, with the initial term included.
+Set $d_{\rm mech}=d_{v^2/2}\ge0$. For bounded $g''$,
+\begin{equation}\label{sign}
+ |d_g|\le\|g''\|_\infty d_{\rm mech}.
+\end{equation}
+Indeed the generators $\|g''\|_\infty v^2/2\pm g$ are convex.
+
+On a bounded segment one can take the norm on the kinetic range.
+The global mechanical energy has a nonincreasing balance value.
+At zero it is at most the initial energy, with the difference
+equal to $d_{\rm mech}(\{0\}\times\R)$. Weak lower semicontinuity
+along Lebesgue times gives the reverse inequality. Thus there is
+no initial atom of $d_{\rm mech}$ or of $d_g$. Strong convergence
+to the initial trace follows by the energy argument in
+Section~\ref{last}, with zero work and damping. Exclude also the
+at most countably many times charged by $d_{\rm mech}$ in the
+choice of terminal times. By \eqref{sign} these exclusions
+suffice for every $C^2$ generator on the cone. The good-time property
+can be tested measurably by time averages and countably many weak
+identities.
+
+\subsection{Two approximation schemes}
+Choose a problem and a horizon $[0,j]$. In either construction include
+a friction clock of rate $1/\delta$, with velocity increment
+$-\alpha\delta u$, omitting it for $\alpha=0$. All clocks used within
+one construction are independent. The drift clocks are approximation
+devices, with no surviving martingale term.
+
+\paragraph{Approximation of B.}
+Set $m_j^*=0$. For $k\le j$ use two clocks of rate $1/(2\delta^2)$
+with respective increments $+\delta B_k$ and $-\delta B_k$.
+These are all the random impulses besides friction. They approximate
+a continuous cylindrical martingale.
+
+\paragraph{Approximation of J.}
+Choose $Z_j\uparrow Z$ with $m_j^*=\nu(Z_j)<\infty$ and put
+$H^j=\int_{Z_j}h\,\dd\nu$. Each point of $N$ with mark $z'\in Z_j$
+gives the actual increment $h(z')$. Use one additional clock of rate
+$1/\delta$, with increment $-\delta H^j$. Its mean cancels the mean
+of the retained shifts, even when $H^j$ does not converge. There is
+no symmetric approximation of these shifts.
+
+\paragraph{Restart rule.}
+In the selected scheme choose $\delta=\delta_j\downarrow0$ with
+$\delta(1+m_j^*)(1+C_j+\alpha)^2\le 1/j$, enlarging $C_j$ to
+include the constant in \eqref{cone}.
+Use the usual augmentation of the natural filtration of the marked
+clocks, including the unused physical marks in J. At a jump,
+keep $\rho$ fixed, replace $m$ by $m+\rho a$, and start a new selected
+segment from this state. Only finitely many events occur on $[0,j]$
+almost surely, with no simultaneous marks. Without a prescribed
+cone, choose the least positive integer cone containing the data at
+each restart. This index is Borel by spatial integration of the
+constraint violation. Growth \eqref{growth} preserves finiteness of
+this index. With a prescribed cone always use that same $L$.
+Indeed in B a symmetric impulse costs at most $\delta C_jd$.
+In J the mark costs at most $\eta d$ and the compensation at most
+$\delta\sqrt{m_j^*} C_j d$.
+Friction replaces $u$ by $(1-\alpha\delta)u$. These bounds hold
+almost everywhere in space for every actual update by conditioning
+on the previous restart and using Fubini in time, mark and space.
+In J keep the unused restriction of $N$ to $Z\setminus Z_j$
+in the filtration. These marks do not trigger a restart.
+
+Given a restart at $S$, the entire next homogeneous path is measurable
+at $S$. Conditional on the past, the next waiting time has a density
+independent of that path. Hence the next event uses a good terminal
+trace almost surely. On $(S,S']$ up to that event, the pre-event
+version is predictable because it is a Borel function of $U_j(S)$, $t-S$
+and $t$ there, and $\ind_{\{S<t\le S'\}}$ is predictable. This
+follows first for simple functions of the data and time and then by
+a monotone class argument. Spatial representatives are obtained by
+mollification, assigning vacuum on failure of convergence. The choice
+of representative on null sets of time and space does not affect the
+marked integrals by compensation.
+
+Let $\nu_j$ be the rate measure of the active clocks on their
+disjoint union of mark spaces. Let $N_j$ be their counting measure
+and $\widetilde N_j=N_j-\nu_j\dd t$. With $D_a g$ as in
+Section~1, suppressing the mark variable $e'$ in $a$, we obtain
+in distributions
+\begin{align}
+ \dd\eta_g+\partial_x q_g\,\dd t
+ &=\int D_a g\,\widetilde N_j(\dd t,\dd e')
+    +\int D_a g\,\nu_j(\dd e')\,\dd t-\dd d_g^j . \label{split}
+\end{align}
+Here $d_g^j$ is the sum of the segment productions. This formula follows by summing the weak identities including the two traces at every event. For the two affine generators there is no segment production. In B the approximate Brownian coordinates
+\[
+ W_j^k=\delta(N_j^{k,+}-N_j^{k,-}),\quad k\le j ,
+\]
+have predictable brackets $\langle W_j^k,W_j^l\rangle_t=\delta_{kl}t$ for $k,l\le j$ and $0\le t\le j$. Set unused coordinates to zero. For either problem extend the approximate state paths constantly beyond $j$.
+
+At fixed state the first two rate-weighted moments of the velocity
+updates are as follows. The two rows for J must be added before
+estimating the first moment.
+\[
+\begin{array}{l|cc}
+ &\int a\,\dd\nu_j &\int a^2\,\dd\nu_j\\ \hline
+\text{friction}&-\alpha u&\delta\alpha^2u^2\\
+\text{B, symmetric pair for }k&0&B_k^2\\
+\text{J, physical marks}&H^j&\int_{Z_j}|h|^2\,\dd\nu\\
+\text{J, auxiliary clock}&-H^j&\delta|H^j|^2
+\end{array}
+\]
+For example, with counting measure on $\N$ and $h(n)=1/n$, the
+separate linear contributions grow logarithmically for
+$Z_j=\{1,\ldots,j\}$. Their sum is zero at every level. The variance
+per unit time of the auxiliary error still vanishes by the choice of $\delta$.
+
+All subsequent estimates on a fixed horizon concern the tail of the sequence with $j$ larger than that horizon.
+% --- sections/03.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 03  |  Uniform estimates
+
+\section{Uniform estimates}\label{sec:uniform}
+For even $p\ge2$ set $g_p(v)=(1+v^2)^{p/2}$, $H_p=\int\eta_{g_p}$ and $d_p^j=d_{g_p}^j$. Constants may depend on $T,p,\gamma,\alpha,C_T$.
+\begin{lemma}[Entropy moments and mass tails]\label{mom}
+For $q\ge2$, taking the supremum over $j>T+1$,
+\begin{equation}\label{unif}
+ \sup_j\E\big[\sup_{t\le T}H_p(U_j(t))^q+
+                     d_p^j([0,T]\times\R)^q\big]\le C_{T,p,q} H_p(U_0)^q .
+\end{equation}
+The mass equals $M$, and for $R\ge1$,
+\begin{equation}\label{tail}
+ \sup_{t\le T}\int_{|x|>2R}\rho_j(t)
+ \le\int_{|x|>R}\rho_0 +\frac{C T}{R}\sup_{t\le T}H_2(U_j(t)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Jensen's inequality and the second angular moment give
+\[
+ \rho(1+u^2+\theta r^2/\gamma)^{p/2}
+ \le\eta_{g_p}\le \rho\Lambda^p .
+\]
+Thus $\eta_{g_p}\asymp \rho\Lambda^p$. For $i=1,2$,
+$|\partial_u^i\eta_{g_p}|\le C_p\rho\Lambda^{p-i}$ at fixed $\rho$.
+The bound also holds along each update with a strip-dependent
+constant since $|a|\le C_T\Lambda$ almost everywhere in the mark.
+Let $F_a=\int D_a g_p\,\dd x$. The first-order noise terms cancel in
+the drift. The friction increment never increases $H_p$ since its
+integrand is even and convex in $u$. Set
+\[
+ b_j^*=\begin{cases}
+ \|B\|&\text{in B},\\
+ \|h\|+\sqrt\delta\,|H^j|&\text{in J}.
+ \end{cases}
+\]
+Taylor's formula and Minkowski's inequality in $L^2(\nu_j)$ give
+\begin{align*}
+ \int|F_a|^2\dd\nu_j
+ &\le C\left(\int\rho\Lambda^{p-1}(b_j^*+\sqrt\delta\,\alpha|u|)\dd x\right)^2\le C H_p^2,\\
+ \operatorname*{ess\,sup}_{e'\,(\nu_j)}|F_a|&\le C H_p,\quad
+ \int |F_a|^q\dd\nu_j\le C_q H_p^q,\quad
+ \left|\int F_a\dd\nu_j\right|\le C H_p.
+\end{align*}
+Indeed in B opposite signs cancel the linear terms and the squared
+increments sum with their rates to $\|\Pi_j B\|^2$ for the first
+$j$ coordinates. In J cancellation is between retained marks and the
+compensating clock, where $\delta |H^j|^2\le\delta m_j^*\|h\|^2$.
+The essential supremum here is over marks. For $q>2$ use
+$|F_a|^q\le (C H_p)^{q-2}|F_a|^2$ under the mark integral.
+These estimates also hold with fixed bounded spatial tests, with
+the corresponding norm factors. Spatial cutoffs may first be
+removed pathwise, since for fixed $j$ each realization stays in
+some bounded cone and the active clocks have finite rate.
+At good times the integrated balance reads
+\[
+ H_p(t)+d_p^j([0,t]\times\R)
+ =H_p(0)+\int_0^t\!\int F_a\dd\nu_j\dd s+\int_0^t\!\int F_a\dd\widetilde N_j .
+\]
+For fixed $j$ all moments used below already exist. Indeed, let
+$J_j(T)$ count the active events through $T$. Choosing the least
+sufficient integer cone at each restart gives
+$1+L_{\rm new}\le C_T(1+L_{\rm old})$. Each segment's initial
+$H_p$ controls its production. Thus the state supremum and total
+production are bounded by
+$C M(1+J_j(T))C_T^{pJ_j(T)}(1+L_0)^p$ for a deterministic
+starting cone $L_0$, with $C_T\ge1$. The Poisson law gives all
+moments of this bound at fixed $j$.
+
+For a scalar compensated integral $X$ of $f$ starting at zero,
+\[
+ \E\sup|X|^q\le C_q\E\left[\left(\int |f|^2\,\dd\nu_j\dd t\right)^{q/2}
+                     +\int|f|^q\,\dd\nu_j\dd t\right].
+\]
+Use Doob's inequality and the jump formula for $|X|^q$, bounding
+the remainder by $C_q(|X_-|^{q-2}|f|^2+|f|^q)$, then absorb by
+Young's inequality. Approximation by bounded integrands on finite
+measure sets proves the same bound at infinite activity. Applied to
+the work in the integrated balance this bounds its maximal $q$th moment by
+\[
+ C_q\E\left[\left(\int_0^t H_p^2\dd s\right)^{q/2}
+                 +\int_0^t H_p^q\dd s\right]
+\]
+with predictable pre-event integrands. The right-continuous balance value of $H_p$ dominates the state
+value at every trace by approaching from good times on the right,
+using lower semicontinuity of $\eta_{g_p}$ and right continuity of
+the cumulative production. This includes a possible atom at the
+observation time. Consequently for $Y(t)=\E[\sup_{s\le t}H_p(s)^q+
+d_p^j([0,t]\times\R)^q]$, H\"older's inequality gives
+$Y(t)\le C H_p(0)^q+C_T\int_0^tY(s)\dd s$. Use the nonnegativity
+of both balance terms. Gronwall proves \eqref{unif}. The mass estimate follows by testing the continuous mass equation with a cutoff changing between $R$ and $2R$, since $\int |m_j|\le C H_2$. 
+\end{proof}
+% --- sections/04.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 04  |  Compactness and the limiting filtration
+
+\section{Compactness and the limiting filtration}\label{sec:compact}
+\subsection{Space-time compactness}
+For the normalized polytropic
+law and any $\gamma>1$, suppose a sequence of random states has
+uniform bounds for every finite probability moment of
+\[
+ \int_0^T\int_K(\rho^{\gamma+1}+\rho |u|^3)
+\]
+on compact spatial intervals $K$, and the laws of the productions
+$\partial_t\eta_g+\partial_x q_g$ are tight in $H^{-1}_{\loc}$ for
+each $g\in C_c^2(\R)$. By \cite[Theorem~7.3, (7.11)--(7.12)]{CHW},
+a represented subsequence converges almost surely in local
+$L^a\times L^b$ for $1\le a<\gamma+1$,
+$1\le b<3(\gamma+1)/(\gamma+3)$.
+
+We apply this criterion to point laws to obtain tightness in
+strong local space-time $L^1$ for both components. Choose a countable
+core of generators dense in the uniform norm for tests with each
+fixed compact support, allowing support in a slightly larger fixed
+interval. Fix a compact exhaustion in space-time. By the moment
+bounds and production tightness, impose deterministic bounds on
+the displayed integrals and compact sets for the productions of
+all core tests, with total probability loss below any given
+$\varepsilon>0$ by summable allocation. These conditions give a
+relatively compact set of states. Indeed, for two generators supported
+in $[-S,S]$, only the angular interval $|u+rz|\le S$ contributes.
+If nonempty it has $|u|\le S+r$, and its angular probability is at
+most $C_S(1+r)^{-\omega}$, $\omega=\min(1,1+\lambda)$. Indeed, for
+$r>1$ the length is at most $2S/r$, and when $\lambda<0$ one
+integrates the endpoint singularity over this length. Hence
+\[
+ |\eta_{g_1-g_2}|+|q_{g_1-g_2}|
+ \le C_S\|g_1-g_2\|_\infty(\rho+\rho^d),
+ \qquad d=\max(1,(\gamma+1)/4).
+\]
+Here $1+\theta(1-\omega)=d$. Since $2d<\gamma+1$, we have
+uniform local $L^2$ control of
+the current differences and hence $H^{-1}$ control of their
+divergences. Approximation by the core gives relative compactness
+of the productions for every $g\in C_c^2$. Apply the cited criterion
+to any deterministic sequence from the set, regarded as point laws.
+This proves sequential relative compactness, as required. In
+particular the criterion introduces no additional filtration
+or coupling in the joint limit below.
+
+The moment hypothesis follows from Lemma~\ref{mom}, since $\rho=\!r^{1/\theta}$ on gas. More generally on each bounded cylinder $Q$, for $a\ge1$, $b\ge0$,
+\begin{equation}\label{ab}
+ \int_Q \rho_j^a\Lambda_j^b\le C_T\sup_{t\le T}H_p(U_j(t))
+ \quad\text{if }p\ge b+(a-1)/\theta .
+\end{equation}
+To check the negative Sobolev hypothesis, multiply \eqref{split} by a smooth cutoff in a larger bounded space-time rectangle, embedded in a torus. Derivatives of the cutoff against the currents are bounded in local $L^1$ by \eqref{ab}.
+
+The pointwise estimate $|\int D_ag\,\dd\nu_j|\le C_{g,T}\rho_j\Lambda_j^2$ follows by cancelling the linear terms before taking absolute values, including the compensation clock in J. By this estimate and \eqref{sign} the finite variation part is bounded in probability in total variation. Such a family is tight in $W^{-1,l}$ for $1<l<2$, by compact embedding of $W^{1,l/(l-1)}$ into continuous functions. For cylinders meeting zero one extends the currents by zero to negative times, adding the bounded initial measure $\eta_g(U_0)\delta_{t=0}$ to the finite variation part.
+
+The martingale part, viewed as a time distribution, is bounded in mean square in $H^{-\beta}_t L^2_x$ for any $1/2<\beta<1$. To verify this bound, extend with a smooth cutoff to a torus and test against normalized time Fourier modes. The isometry bounds the second moment of every Fourier coefficient in $L^2_x$ by
+\[
+ C\E\iint_Q\int |D_ag|^2\dd\nu_j\dd x\dd t
+ \le C\E\iint_Q \rho_j^2\Lambda_j^2\dd x\dd t < C_Q .
+\]
+The weights $(1+l^2)^{-\beta}$ are summable in the time frequency $l$. The embedding into spacetime $H^{-1}$ is compact since
+$(1+l^2)^\beta/(1+l^2+k^2)\to0$ as $|l|+|k|\to\infty$. Thus the entire localized production is tight in $W^{-1,l}$, $l<2$. It is bounded in probability in $W^{-1,b}$ for some $b>2$ directly from \eqref{pairs} and \eqref{ab}. Interpolating differences on the intersection of a compact lower-norm set with a bounded upper-norm ball gives tightness in $H^{-1}$. This argument uses both descriptions of the same distribution. It proves the second hypothesis. The same interpolation applies if a remainder converging to zero in $H^{-1}_{\loc}$ is added to the measure part and the full currents have the stated upper bound.
+To see the interpolation explicitly, on the torus the
+$W^{-1,r}$ norm is equivalent for $1<r<\infty$ to the $L^r$
+norm of $(1-\Delta)^{-1/2}$ applied to the distribution. Apply
+H\"older to that function with $1/2=\vartheta/l+(1-\vartheta)/b$.
+Every lower-norm Cauchy subsequence with bounded upper norm is
+then Cauchy in $H^{-1}$.
+
+Consequently the state laws are tight in $L^1_{\loc}$ in spacetime. This includes strips meeting time zero by \eqref{ab} and truncation of an initial strip of small length.
+
+After the joint representation below, let $F(t,x,U)$ be a Borel
+observable continuous on gas for almost every $(t,x)$, zero on
+vacuum, with values in a separable Banach space and
+$\|F\|\le C\rho\Lambda^b$ for fixed $b\ge0$. Then $F(t,x,U_j)$
+converges to $F(t,x,U)$ in every finite $L^\ell$ on probability
+times bounded space-time cylinders. Indeed, almost sure strong
+local $L^1$ convergence gives convergence in product measure of
+the states and hence of $F$ on the limiting gas. Near vacuum use
+\begin{equation}\label{vacuum}
+ \rho_j\Lambda_j^b\le\sqrt{\rho_j}\,(\rho_j\Lambda_j^{2b})^{1/2}.
+\end{equation}
+On the limiting vacuum the first factor tends to zero in measure
+and the other is bounded in measure. In particular, applying the
+same estimate to $|m_j|$ shows that $m=0$ there. Uniform
+integrability of every fixed power follows from \eqref{ab} with a
+larger exponent. Vitali's theorem applied to the norm of the
+difference gives the assertion. For the noise terms, projections
+converging strongly to the identity can be inserted by the triangle
+inequality and dominated convergence.
+
+\subsection{Time paths}
+Localize in space to a bounded interval $K$. The fluxes and drift
+are bounded in $L^1_x$ by $CH_2$. By the one-dimensional Sobolev
+embedding and Minkowski,
+\[
+ \|\rho_j b\|_{H^{-2}(K;\HH)}^2
+ \le C_K\left(\int_K\rho_j\|b\|\right)^2 .
+\]
+Here $b$ denotes the selected coefficient evaluated on the
+state in the formula. The auxiliary drift clocks have total squared
+coefficient bounded by $C\delta(1+m_j^*)H_2^2$. Thus in $H^{-3}$
+the expected norms of the drift and martingale increments on any
+stopping interval of length $\le h_0$ are $O(h_0)$ and $O(\sqrt{h_0})$,
+respectively. For the latter, the stopped isometry bounds the
+second moment by $C_{K,T}h_0\,\E\sup_{s\le T}H_2(U_j(s))^2$,
+since lower semicontinuity controls the left traces by the same
+supremum. Compact containment follows from the measure bounds
+in $H^{-2}$ and compact embedding. Aldous' criterion \cite{Aldous}
+gives tightness in the Skorokhod $J_1$ space. Mass paths are
+continuous with locally bounded derivative in this negative norm
+in probability. In B the $W_j^k$ have continuous limits by the
+vanishing jump bound and the same stopping estimate. Each momentum
+jump in B is bounded in $H^{-3}(K)$ by
+$C_{K,T}\delta_j\sup_{s\le T}H_2(U_j(s-))$, which tends to zero in
+probability by \eqref{unif}. Thus the momentum limit in B is
+continuous. In J the physical jumps can persist.
+Equivalently one can first apply the stopping criterion to each
+finite-dimensional orthogonal projection of the localized pair
+of conservative variables. On any fixed compact containment set
+the projections onto the first $n$ basis vectors converge uniformly
+to the identity. Hence the projected paths approximate the full
+paths in probability in the uniform metric and thus in $J_1$.
+This also gives tightness of the pair with a single time change.
+In either case no limit has a fixed deterministic jump. Indeed, on the interval
+of radius $h_0$ about a fixed time the expected oscillation is
+$O(\sqrt{h_0}+h_0)$ by the same estimates with Doob's inequality.
+Under $J_1$ convergence a jump at that time forces at least its size
+in the lower limit of the oscillations on every such open interval.
+
+In B include the paths of $W_j^k$ for all $k$. In J instead include
+the physical counts $N((0,t]\times A)$ for a countable
+generating ring of finite-measure sets containing the $Z_j$. Their
+joint law is fixed. To recover the random measure, work on disjoint finite-measure pieces and integer time strips. The
+space of finite point measures is standard Borel and the countable
+coordinates separate its elements, hence have a measurable inverse
+on their image. Use Prokhorov and Skorokhod in the countable product
+of strong local space-time $L^1$, localized state paths and driver
+paths, with integer horizons. Almost sure convergence holds in each
+factor, using nested spatial cutoffs equal to one on growing intervals.
+Testing at common continuity points and then using right continuity
+gives consistency on overlaps, including deterministic endpoints.
+Space-time testing gives agreement of the two descriptions of the state.
+
+Generate the filtration by the past state paths and the selected driver.
+For a deterministic interval $(a,b]$ the conditional characteristic
+function of the driver increment at level $j$ is the exponential of
+\[
+  (b-a)\begin{cases}
+   \sum_k\delta^{-2}(\cos(\delta w_k)-1)&\text{in B},\\
+   \sum_i\nu(A_i)(e^{\mathrm i v_i}-1)&\text{in J},
+  \end{cases}
+\]
+for finitely many coordinates with $k\le j$ in B or disjoint
+finite-measure ring sets $A_i$ in J. Test against bounded continuous
+functions of finitely many past evaluations. Absence of deterministic
+jumps allows passage to the limit. The exponent per unit time in B
+converges to $-\sum_k w_k^2/2$ and the one in J is unchanged.
+Monotone classes and, in J, approximation on finite-measure pieces
+give independence from the past. The same holds after usual augmentation
+by approaching starting times from above. Thus the limiting filtration
+supports a cylindrical Brownian motion in B or a Poisson random measure
+with the stated compensator in J.
+For a finite partition of the future, the assertion for the joint
+vector of increments follows by conditioning first at the last
+partition time before the endpoint and iterating backwards. In J
+this gives joint independence from the past of the future counts on
+disjoint mark pieces, a fact used also when conditioning in
+Section~\ref{sec:large}.
+
+\subsection{Traces and spatial tails}
+For each $p$ and integer horizon $T$ on the representation space,
+take a pathwise
+subsequence attaining the lower limit of $\sup_{t\le T}H_p(U_j(t))$.
+When finite this bounds $H_2$ simultaneously at all traces. In
+particular, for $b_0=2\gamma/(\gamma+1)$,
+\[
+ \int|m|^{b_0}\le
+ \left(\int\rho^\gamma\right)^{1/(\gamma+1)}
+ \left(\int\rho u^2\right)^{\gamma/(\gamma+1)} .
+\]
+For each target time use approximating times furnished by $J_1$
+convergence on each localized interval. To see that the global bound
+passes, first use lower semicontinuity on one spatial interval with
+those times, then exhaust space. The local distributional limits
+are weak $L^\gamma\times L^{b_0}$ limits. The convex integrands $\eta_{g_p}$
+extended by zero at $(0,0)$ and by $+\infty$ on inadmissible states
+are lower semicontinuous (at vacuum use $g_p\ge g_2$). Thus, pathwise,
+\[
+ \sup_{t\le T}H_p(U(t))\le\liminf_j\sup_{t\le T}H_p(U_j(t)).
+\]
+The same argument rules out momentum on vacuum at every trace.
+
+These suprema are measurable since lower semicontinuity from the right
+allows rational times together with the terminal endpoint. Fatou gives all the state estimates
+in \eqref{bound} for arbitrary finite horizons by enlargement.
+In the cone case weak closedness also gives
+$\K_L$ at every time.
+
+The same bounds and weak closed constraints hold for left traces
+by approximation from below. Spatial mollification of the adapted
+right traces gives optional representatives. Using left limits instead
+gives predictable ones. Take a pointwise limit with zero on failure.
+The two agree for Lebesgue almost every time and recover their
+respective states almost everywhere in space by Lebesgue
+differentiation. For a cutoff equal to one on $[-R,R]$ and zero
+outside $[-2R,2R]$ with derivative bounded by $C/R$, the expected
+supremum of the difference between tested mass and tested initial
+mass is at most $C_T/R$. Pass first in the continuous limit paths
+by Fatou, then along $R=2^l$ with increasing cutoffs. Summability
+gives total mass $M$ at every time and uniform spatial tightness
+on compact time intervals. It follows that mass is narrowly continuous.
+The momentum tails are uniformly small by Cauchy--Schwarz and the
+kinetic bound.
+% --- sections/05.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 05  |  Identification of the entropy balance
+
+\section{Identification of the entropy balance}\label{sec:identify}
+\subsection{The drift and the stochastic integral}
+Fix $\phi\in C_c^\infty([0,T)\times\R)$ and a generator as in
+Definition~\ref{solution}. Denote by $D(\phi,g)$ the left side of
+\eqref{entropy}. We first identify its sign for each fixed pair of
+tests. At this stage we need neither joint convergence of the segment
+productions nor a representation of the auxiliary drift clocks.
+
+At fixed density the exact Taylor formula is
+\[
+ D_a g=aA_g+a^2\rho\int_0^1(1-b)\av{g''(v+ba)}\,\dd b .
+\]
+In either scheme the friction drift tends to $-\alpha u A_g$ with
+remainder bounded by $C\delta\rho\Lambda^p$ for sufficiently large
+even $p$. The other drift depends on the chosen scheme.
+
+\paragraph{The local correction in B.}
+Opposite signs cancel the linear term. Write $\Pi_j$ for projection
+onto the first $j$ coordinates. For $\Lambda\le R$, replacing
+$g''(v+ba)$ by $g''(v)$ in the symmetric small-impulse drift costs at most
+$C\rho\|B\|^2\omega_R(C_T\delta R)$, with $\omega_R$ a modulus of
+continuity on the enlarged velocity interval. On $\Lambda>R$ the
+integrated error in expectation is $O(R^{-1})$ by \eqref{unif} with a
+higher exponent. The leading term is $\frac12\|\Pi_j B\|^2 C_g$.
+Continuity in $\ell^2$ on gas and \eqref{vacuum} give convergence
+in local product $L^1$ to the B entry of \eqref{rows}.
+
+\paragraph{The nonlocal correction in J.}
+In the drift the
+compensation clock similarly costs $C\delta m_j^*\rho\Lambda^p$
+after cancellation of the linear physical term. For the actual jumps
+the pair $(D_hg,R_hg)$ is continuous on gas into
+$L^2(\nu)\times L^1(\nu)$ with norm bounded by $C\rho\Lambda^p$.
+Indeed for a converging sequence of gas states the velocities and
+jump amplitudes are uniformly bounded. Pass to a subsequence with
+almost everywhere convergence of $h$ and an $L^2$ majorant (sum a
+subsequence of summable differences). Taylor's formula supplies
+the respective linear and quadratic majorants. This argument works
+for every subsequence and permits truncation to $Z_j$ because multiplication
+by $\ind_{Z_j}$ converges strongly to the identity in each space.
+Thus one obtains the J entry of \eqref{rows}.
+
+\paragraph{Passage of the martingales.}
+By \eqref{vacuum} and the product-space estimates, in the selected representation
+\[
+ \int D_a g\,\dd\nu_j\longrightarrow
+ -\alpha u A_g+\mathcal A_g
+ \quad\text{in local }L^1(\dd\Prob\,\dd t\,\dd x).
+\]
+In B the isometry on the original basis bounds the second moment of the
+tested compensated symmetric-impulse remainder by
+$C\delta^2\E\int_0^T H_p(U_j)^2\,\dd t$. Indeed
+$\sum_k|B_k|^4\le\|B\|^4$ and the spatial integral is estimated by
+Minkowski's inequality before squaring. In either scheme the
+bound for the full compensated friction increment has $\delta$ in
+place of $\delta^2$. In J the compensation clock costs $\delta m_j^*$
+in this estimate. These errors tend to zero. In B the remaining
+work is $\int_0^T f_j\cdot\dd W_j$, where
+\[
+ f_j=\int\phi A_g(U_j)\Pi_j B(U_j)\,\dd x
+ \ \longrightarrow\ f=\int\phi A_g(U)B(U)\,\dd x
+ \quad\text{in }L^2(\Omega\times[0,T];\ell^2)
+\]
+on the representation space. In J the remaining work is integration
+against $\widetilde N$ with coefficients satisfying
+\[
+ f_j=\ind_{Z_j}\int\phi D_{h(U_j)}g(U_j)\dd x
+       \longrightarrow f=\int\phi D_{h(U)}g(U)\dd x
+ \quad\text{in }L^2(\Omega\times[0,T];L^2(\nu)).
+\]
+Here the state argument on $D$ indicates the pre-jump entropy
+calculation. For B project onto the first $K$ coordinates of $\ell^2$.
+For J use projections in $L^2(\nu)$ onto the first $K$ orthonormalized
+ring indicators and the associated linear combinations of compensated counts.
+In the original integral the predictable
+pre-event version is used. We explain how to transfer this integral
+without assuming that the represented processes are martingales in a
+filtration containing the whole sequence.
+
+For $\Delta=T/n$, put $P_{K,\Delta}f=0$ on $(0,\Delta]$ and, on
+$(l\Delta,(l+1)\Delta]$, $1\le l<n$, put
+\[
+ P_{K,\Delta}f=\Delta^{-1}\int_{(l-1)\Delta}^{l\Delta}\Pi_K f(s)\,\dd s .
+\]
+These contractions converge strongly to the identity as $K,n\to\infty$,
+first for continuous finite-dimensional functions and then by density.
+The work with this lagged integrand is a Borel sum of products of past
+averages and coordinate increments. For fixed $K,n$ the sums converge
+in probability by the displayed strong convergence and path convergence
+at the mesh points. In the original laws the mean square approximation
+error is at most $\E\int_0^T\|f_j-P_{K,\Delta}f_j\|^2\,\dd t$. Its upper
+limit in $j$ tends to zero as $K,n\to\infty$. The same approximation
+holds for the limiting It\^o integral. For each law, a subsequence of
+these Borel sums converges almost surely and defines a Borel version
+of the work (set it to zero on failure of convergence). Its joint law
+with the state and the driving paths is therefore preserved, including
+the error estimate. The triangle inequality proves convergence in
+probability of the transferred work to the stated It\^o integral.
+In detail, the norm in $L^2(\Omega\times[0,T];\HH)$ satisfies
+\[
+ \|f_j-P_{K,\Delta}f_j\|
+ \le 2\|f_j-f\|+\|f-P_{K,\Delta}f\|.
+\]
+The past averages use only the state through the left mesh endpoint,
+since the left and space-time versions agree almost everywhere.
+In B one takes $j\ge K$ before passing to the limit. In J the
+projected integrand can have support outside $Z_j$. The inclusion
+of the unused counts makes its integration against the full
+compensated measure legitimate at every level.
+
+Let $R_j$ be the residual formed as in $D$ using the approximate state
+and data, the full clock compensator and the transferred work. This work uses the linearized symmetric
+increments in B and the full physical jumps in J.
+On the original basis, $R_j$ differs from $\int\phi\,\dd d_g^j$
+only by the omitted compensated terms. In particular, for
+$\phi,g''\ge0$ the negative part is bounded by the absolute value
+of this error. The isometry bounds give
+\[
+ \E\big[(R_j^-)^2\big]\le C(\delta+\delta^2+\delta m_j^*).
+\]
+For affine $g$ the same estimate holds for $\E|R_j|^2$ with arbitrary
+$\phi$. These bounds concern only the laws just transferred. Since
+$R_j\to D(\phi,g)$ in probability, the latter is nonnegative in the
+first case and zero in the second. In particular we recover both
+the mass equation \eqref{sys} and the selected momentum equation
+\eqref{eqB} or \eqref{eqJ}. The identities against spatial tests
+hold at all times by right continuity.
+
+\paragraph{Identification of the jumps in J.}
+For each test in a countable dense spatial core, restrict the limiting
+compensated momentum integral to $Z_i$. The isometry, dominated
+convergence and Doob's inequality give convergence in mean square
+of the uniform norm on any bounded time interval. Pass diagonally
+to a subsequence converging uniformly almost surely on each integer
+interval for every core test. Distinct marks have distinct times
+almost surely by finite-measure exhaustion. Thus the jump of a
+truncated integral at any atom is eventually the prescribed pairing
+with $\rho_-h$. Uniform convergence passes both one-sided values at
+all times, including times with no atom. The flux and damping
+primitives are continuous. Density of the core gives \eqref{atom}.
+Spatial integrability of the mark update follows by compensation on
+each finite piece and the growth bound. Here $u_-$ is reconstructed
+from the conservative left trace, without assuming pointwise time
+limits of the gas velocity.
+
+\subsection{A common kinetic measure}\label{simult}
+We construct a simultaneous version of the work using a velocity
+primitive. For a continuous curvature $\omega$ let
+$g_\omega''=\omega$, $g_\omega(0)=g_\omega'(0)=0$. Then
+\[
+ g_\omega'(v)=\int J(v,\xi)\omega(\xi)\,\dd\xi,\qquad
+ J(v,\xi)=\ind_{\{0<\xi<v\}}-\ind_{\{v<\xi<0\}} .
+\]
+For a bounded open interval $K$ and an integer $n\ge0$ set
+\[
+ V_n=L^2(\R,(1+|\xi|)^{2n}\dd\xi).
+\]
+In B use
+\[
+ G_k(t,x,\xi)=\rho B_k\av{J(v,\xi)},\qquad
+ Z_*(t)=\sum_k\int_0^t G_k\,\dd W^k .
+\]
+Since $\|J(v,\cdot)\|_{V_n}\le C_n\Lambda^{n+1/2}$, the
+one-dimensional embedding $H^1_0(K;V_n)\hookrightarrow C(\bar K;V_n)$
+and Minkowski's inequality give
+\[
+ \E\int_0^T\sum_k\|G_k\|_{H^{-1}(K;V_n)}^2\,\dd t
+ \le C_{K,n,T}\E\int_0^T
+       \left(\int_K\rho\Lambda^{n+3/2}\,\dd x\right)^2\dd t<\infty .
+\]
+In J put $a=h(z')$ and use
+\[
+ G^P(z')=\rho a\int_0^1\av{J(v+ba,\xi)}\dd b,\qquad
+ Z_*(t)=\int_0^t\!\!\int_Z G^P(z')\,\widetilde N(\dd s,\dd z').
+\]
+This coefficient obeys the same estimate with $\int\dd\nu$ in place
+of the sum by \eqref{growth}. Its pairing with the curvature gives the
+full jump by the fundamental theorem of calculus. Hence $Z_*$ is a
+c\`adl\`ag Hilbert space martingale. Restrictions to smaller intervals
+and embeddings into lower weights commute with integration so that
+versions agree on a countable exhaustion. For the affine generator
+$v$ use $\rho B_k$ in B or $\rho a$ in J without a velocity variable.
+
+Let the duality in $\xi$ use unweighted integration. If
+the continuous curvature $\omega$ belongs to
+$L^2((1+|\xi|)^{-2n}\dd\xi)$ and $\phi$ is supported in
+$[0,T)\times K$, the work for $g_\omega$ has the version
+\[
+ -\int_0^T\big\langle Z_*(t),\phi_t(t,\cdot)\omega\big\rangle\,\dd t .
+\]
+Indeed this is integration by parts against the c\`adl\`ag martingale,
+using $Z_*(0)=0$ and the formula for $g_\omega'$. For polynomially bounded $\omega$
+we may always take $n$ large enough. This realizes $D(\phi,g_\omega)$ as a
+pathwise bilinear functional continuous under smooth convergence of
+$\phi$ on fixed supports and locally uniform convergence of $\omega$ under
+a common polynomial bound. For the work use dominated convergence in
+the reciprocal weight, and for the remaining terms use the state
+moments. Countable dense subsets on compact boxes, also in the
+nonnegative cones, now give a single event on which
+$D(\phi,g_\omega)\ge0$ for $\phi,\omega\ge0$ with compact supports and
+$D(\phi,g)=0$ for affine $g$ and all $\phi$.
+
+For finite sums $F(t,x,\xi)=\sum_i\phi_i(t,x)\omega_i(\xi)$ with continuous
+compactly supported $\omega_i$, consider $\sum_iD(\phi_i,g_{\omega_i})$.
+Interpolate all $\omega_i$ linearly on the same velocity mesh, including
+zero end values outside their supports. The interpolant of $F$ has
+coefficients $F(t,x,\xi_l)$ multiplying nonnegative hat functions.
+Thus if $F\ge0$ the sum is nonnegative in the limit. Applying this to
+both signs of a representation of zero proves independence of the
+representation. With nonnegative compact cutoffs $\Phi,H$ equal to
+one on the respective projections of the support, apply positivity to
+$\|F\|_\infty\Phi H\pm F$. The resulting local bound
+$\|F\|_\infty D(\Phi,g_H)$, uniform density on enlarged boxes and the
+Riesz representation theorem yield a single nonnegative Radon measure
+$\mu$ on $[0,\infty)\times\R^2$. In particular this measure is
+unique for the joint version of the work. Its integrals against a
+countable determining set of tensors are measurable.
+Tests supported strictly before $s$
+recover its restriction to $[0,s)$ using only $\F_s$. For each $t$
+restrict further to $[0,t]$ and let $s\downarrow t$. Right continuity
+gives the required adaptedness.
+
+Take compact continuous cutoffs increasing to one times $g_p''$.
+By the preceding continuity, the affine identities and monotone
+convergence, \eqref{entropy} holds locally for $g_p$. Test with a
+nonnegative time cutoff equal to one on $[0,T]$ and supported before
+$T+1$, and with spatial cutoffs increasing to one with uniformly bounded
+derivatives. The deterministic terms have uniformly bounded $q$th
+moments by the state estimates, since $|q_{g_p}|\le C\rho\Lambda^{p+1}$.
+For the work use the martingale inequality and
+$\int\|\mathcal I_{g_p}\|_{\HH}\,\dd x\le C H_p$. In J also
+$\int\|D_h g_p\|_{L^\infty(\nu)}\,\dd x\le C H_p$, so interpolation
+controls the higher jump moments. Fatou's lemma and
+$g_p''(\xi)\ge c_p(1+|\xi|)^{p-2}$ give the defect bound in
+\eqref{bound}. Truncating any polynomially bounded curvature now proves
+\eqref{entropy} on the same event. On $\K_L$ a curvature supported off
+$[-L,L]$ gives a generator affine on $[-L,L]$. In J the entire segment between $v$ and $v+h(z')$ stays
+in the interval by \eqref{cone}, so the jump remainder is zero
+and the work is that of the same affine generator. Thus the measure
+is supported in that range. Extending the curvature from the interval
+then permits every $C^2$ generator. Finally, testing first with tensors
+and then using smooth approximation gives \eqref{kin}. For general
+compact smooth tests the stochastic term is continuous in distribution
+by the same primitive applied to the velocity curvature and the affine
+part at zero.
+% --- sections/06.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 06  |  Initial traces, forcing times and moving tests
+
+\section{Time traces, moving tests and joint solution laws}\label{last}
+\subsection{State traces and the energy balance}
+Let $\mathcal E(t)=\int e(U(t))\,\dd x$ and, for $t>0$, write
+$\mathcal E_{\rm left}(t)=\int e(U(t-))\,\dd x$. Both use the
+weak conservative traces. We distinguish them from the two
+one-sided values of the energy balance. In \eqref{entropy} for
+$g(v)=v^2/2$, remove spatial cutoffs with derivative bounded by $C/R$.
+The flux error tends to zero by $H_4$, and the work converges by the
+isometry and dominated convergence since
+$\int\|\mathcal I_{v^2/2}\|\,\dd x\le C H_2$, where
+\[
+ \mathcal I_{v^2/2}=\begin{cases}
+  \rho u B&\text{in B},\\
+  \rho(uh+h^2/2)&\text{in J}.
+ \end{cases}
+\]
+Integration by parts in time,
+first for a countable dense family of time tests, shows that
+$\mathcal E(t)$ agrees for almost every $t$ on one event with the
+right-continuous process with left limits $\mathcal E^+(t)$ determined by
+\begin{align}
+ &\mathcal E^+(t)+\alpha\int_0^t\!\int\rho u^2\,\dd x\,\dd s+
+ \mu([0,t]\times\R^2)\notag\\
+ &\quad=\mathcal E(0)+\tfrac12\int_0^t\!\int\rho\|b\|^2\,\dd x\,\dd s
+ +\mathcal M_t\left(\int \mathcal I_{v^2/2}\,\dd x\right).
+ \label{energybalance}
+\end{align}
+The closed interval in the measure term is essential because the tests in
+\eqref{entropy} need not vanish at zero. At every $t\ge0$ take good
+times decreasing to $t$. Weak lower semicontinuity of the state
+energy and right continuity of the balance give
+$\mathcal E(t)\le\mathcal E^+(t)$. Approaching from below gives
+$\mathcal E_{\rm left}(t)\le\mathcal E^+(t-)$ for $t>0$.
+At zero the first inequality implies
+$\mu(\{0\}\times\R^2)=0$. Hence
+$\limsup_{t\downarrow0}\mathcal E(t)\le\mathcal E(0)$.
+Both the kinetic and the internal energies are separately lower
+semicontinuous in the conservative variables, so each converges to
+its own initial value.
+
+The uniform energy bound and distributional continuity give
+$\rho(t)\rightharpoonup\rho_0$ in $L^\gamma(\R)$ as $t\downarrow0$.
+Convergence of norms yields strong convergence, and mass tightness
+upgrades local $L^1$ convergence to global $L^1$ convergence. Thus
+$\sqrt\rho\to\sqrt{\rho_0}$ in $L^2$. Along any subsequence on which
+$\sqrt\rho\,u\rightharpoonup w$ in $L^2$, distributional right continuity
+of momentum gives $\sqrt{\rho_0}w=m_0$. On the initial gas this fixes
+$w=\sqrt{\rho_0}u_0$, already accounting for the entire limiting
+squared norm. Weak lower semicontinuity therefore forces $w=0$ on the
+initial vacuum. Equality of norms upgrades weak to strong convergence
+for the full family. Multiplication by $\sqrt\rho$ gives convergence
+of momentum in $L^1$. This completes the proof of
+Theorem~\ref{main} and the trace assertion of Theorem~\ref{mainJ}.
+
+\paragraph{Absence of defect atoms at forcing times in J.}
+The predictable processes $\mathcal E^+(t-)$ and $\mathcal E_{\rm left}(t)$
+agree $\dd\Prob\,\dd t$-almost everywhere. Indeed both agree with
+the state energy there by the distributional path properties and the
+balance. Apply compensation to the indicator of inequality on each
+finite mark piece. Thus equality holds simultaneously at all Poisson
+points. At such a point the jump in the energy work is
+$\int\rho_-(u_-h+h^2/2)\dd x$ by the same uniform approximation as
+for \eqref{atom}. By \eqref{atom} this equals the change in the
+actual state energy. The balance gives
+$\mathcal E^+(t)=\mathcal E(t)-\mu(\{t\}\times\R^2)$, and
+$\mathcal E(t)\le\mathcal E^+(t)$ proves the assertion. This argument
+does not exclude defect atoms at other positive times. This finishes
+the proof of Theorem~\ref{mainJ}.
+
+\paragraph{A criterion for strong one-sided traces.}
+Call convergence strong in energy if $(\rho,m)$ converges strongly
+in $L^1$, $\rho$ in $L^\gamma$, and $\sqrt\rho\,u$ in $L^2$.
+On the same event, for each $s$ one has
+\begin{equation}\label{strongcut}
+ U(t)\longrightarrow U(s)\ \text{strongly in energy as }t\downarrow s
+ \quad\Longleftrightarrow\quad
+ \mathcal E(s)=\mathcal E^+(s).
+\end{equation}
+For $s>0$ the left-hand analogue uses $U(s-)$ and
+$\mathcal E_{\rm left}(s)=\mathcal E^+(s-)$. Indeed, equality
+forces convergence of the energies by lower semicontinuity and
+the bound by $\mathcal E^+$ along every sequence on that side.
+The norm argument at zero then applies, using uniform spatial
+tightness. Conversely, one can take a sequence of times of
+agreement of the two energies on the indicated side. This proves
+both equivalences.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\begin{tabular}{@{}p{.25\linewidth}p{.34\linewidth}p{.34\linewidth}@{}}
+\toprule
+Time & Energy information & Consequence for the state\\
+\midrule
+Every $t$ &
+$\mathcal E(t)\le\mathcal E^+(t)$, and for $t>0$,
+$\mathcal E_{\rm left}(t)\le\mathcal E^+(t-)$ &
+Weak traces in conservative variables. An energy gap is not
+excluded.\\[4pt]
+Almost every $t>0$ on each path &
+Both inequalities are equalities and $U(t-)=U(t)$ &
+Strong convergence from both sides.\\[4pt]
+Initial time &
+$\mathcal E^+(0)=\mathcal E(0)$ and no initial defect atom &
+Strong right trace at the prescribed data.\\[4pt]
+Every Poisson point in J &
+Both equalities hold and the defect has no time atom &
+Strong one-sided traces with the update \eqref{atom}.\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\refstepcounter{table}\label{tracetable}
+\textbf{Table \thetable.} State energy and balance values in \eqref{energybalance}.
+\end{minipage}
+\end{center}
+In particular the almost-everywhere assertion applies almost surely
+for Lebesgue-almost every deterministic time by Fubini. Absence
+of a jump in the balance at a specific time alone does not identify
+its value with the energy of the weak state trace.
+
+\subsection{Stochastic changes of kinetic variables}\label{parameters}
+\begin{lemma}[Testing with a stochastic parameter]\label{paramlaw}
+Suppose a solution in the sense of Definition~\ref{solution} lies
+in $\K_L$ at every time and satisfies the corresponding bound in
+\eqref{growth} along its gas states. Let $Y$ be a finite-dimensional
+It\^o process with the same driver as the solution, satisfying
+\[
+ \dd Y_i=\begin{cases}
+ a_i\,\dd t+c_i\cdot\dd W &\text{in B},\\
+ a_i\,\dd t+\int_Z l_i(z')\,\widetilde N(\dd t,\dd z') &\text{in J}.
+ \end{cases}
+\]
+Let $d_i=c_i$ in B and $d_i=l_i$ in J. Require predictable coefficients,
+locally time integrable $|a_i|+\|d_i\|^2$, and in J locally bounded mark
+amplitudes $\|l_i\|_\infty$ after localization.
+For a deterministic $C^2$ function $\psi(t,x,\xi,y)$ with compact spatial
+support uniform on bounded time and parameter sets write
+\[
+ [f]_t=\int\rho(t,x)\av{f(t,x,v,Y_t)}\,\dd x ,
+\]
+allowing coefficients depending on $(t,x)$ inside the brackets and
+writing $\sigma=u+\theta rz$ at the kinetic velocity.
+Use left states and $Y_-$ at pre-jump evaluations. In J write
+$\Delta\psi=\psi(t,x,\xi+h,y+l)-\psi(t,x,\xi,y)$ and
+$R\psi=\Delta\psi-h\psi_\xi-l\cdot\nabla_y\psi$.
+There is a c\`adl\`ag balance version $[\psi]^+$, equal to $[\psi]$
+almost everywhere in time and starting at $[\psi]_0$, with
+\begin{align*}
+ \dd[\psi]^+
+ &=\Big[\psi_t+\sigma\psi_x-\alpha u\psi_\xi
+          +\sum_i a_i\psi_{y_i}\Big]_t\,\dd t+\dd\mathcal S_\psi\\
+ &\quad-\int_{\R^2}\psi_{\xi\xi}(t,x,\xi,Y_t)\,\mu(\dd t,\dd x,\dd\xi).
+\end{align*}
+For B one has
+\begin{align*}
+ \dd\mathcal S_\psi
+ &=\Big[\tfrac12\|B\|^2\psi_{\xi\xi}
+        +\tfrac12\sum_{i,j}(c_i\cdot c_j)\psi_{y_i y_j}
+        +\sum_i (B\cdot c_i)\psi_{\xi y_i}\Big]_t\,\dd t\\
+ &\quad+\Big[B\psi_\xi+\sum_i c_i\psi_{y_i}\Big]_{t-}\cdot\dd W .
+\end{align*}
+For J one has
+\[
+ \dd\mathcal S_\psi=\int_Z [R\psi]_t\,\dd\nu\,\dd t
+          +\int_Z[\Delta\psi]_{t-}\widetilde N(\dd t,\dd z').
+\]
+If $\psi$ is convex in $\xi$ on $[-L,L]$, the defect contribution
+is nonpositive and $[\psi]_t\le[\psi]^+(t)$ at every trace.
+\end{lemma}
+\begin{proof}
+First, the cone localizes the entire identity. In J the affine
+identity implies \eqref{atom} by the finite-piece approximation
+of Section~\ref{sec:identify}. The cone holds also on left traces by
+weak closure. The post-jump state at each Poisson point therefore
+satisfies $|u_-+h|+r_-\le L$ almost everywhere on gas. Apply
+compensation on each finite mark piece to the predictable integral
+\[
+ \int \rho_-\ind_{\{|u_-+h|+r_->L\}}\,\dd x .
+\]
+It follows that this constraint holds also for
+$\dd\Prob\,\dd t\,\dd\nu$-almost every candidate shift and
+$\rho_-\dd x$-almost every $x$. In either problem a generator whose
+curvature is supported off $[-L,L]$ now has exactly the same
+identity as its affine restriction to this interval. Testing a
+countable core gives $\supp\mu\subset\{|\xi|\le L\}$.
+The energy proof above applies on the cone by the mass and coefficient
+bounds alone and yields $\mu(\{0\}\times\R^2)=0$.
+
+We record a simultaneous version of the initial values needed also
+for restarting the formula. For a countable dense rational span of
+products $\varphi(x)g(\xi)$, with smooth compact spatial factors
+and polynomial velocity factors, use the scalar c\`adl\`ag balances
+given by \eqref{entropy}. On one event they equal the state pairings
+at a common full set of times. At any $t$, approach from such times
+on the right. All these balance functionals are positive on
+nonnegative tests and bounded by $M$ times the uniform norm on
+$\R\times[-L,L]$. Equivalently they are limits of integrals
+against positive measures of mass $M$. Uniform approximation
+therefore extends each functional to a positive Radon measure
+$\chi_t^+$ on this strip. Its spatial marginal is $\rho(t,x)\dd x$
+by the mass equation, so its mass equals $M$. Pairings against
+fixed continuous tests vanishing at spatial infinity are adapted
+and c\`adl\`ag by uniform approximation. At zero, $\chi_0^+$ is the
+initial kinetic measure. For smooth factors the extended pairings
+are versions of the scalar balances by equality for almost every
+time and right continuity. Consequently $[\psi]^+(t)$ may be taken
+to be the pairing of $\chi_t^+$ with $\psi(t,\cdot,\cdot,Y_t)$.
+This construction requires no identification of $\chi_t^+$ with
+the kinetic measure of the state at exceptional times.
+For a product of a smooth spatial test, a velocity generator
+and a smooth function of $(t,Y_t)$, the first two factors give a
+scalar balance by \eqref{entropy}. Apply the semimartingale product
+rule to this balance and the last factor. For precision, the
+predictable difference between the left balance and the pairing
+formed from the left state vanishes $\dd\Prob\,\dd t$ almost
+everywhere, hence in J also at all Poisson points almost surely by
+compensation on each finite mark piece. This justifies using the
+state in the pre-jump multiplier. In B continuous covariation gives
+the mixed derivative. In J multiplying the two post-jump factors
+gives exactly $\Delta\psi$, and compensation gives $R\psi$.
+Any defect atom is multiplied by the \emph{post}-jump
+parameter factor, as follows either by the jump product rule or by
+expanding $(A_-+\Delta A)(B_-+\Delta B)$. This accounts for $Y_t$,
+not $Y_{t-}$, in the last term. Stop on bounded ranges of $Y$,
+mark amplitudes in J and $\int_0^t\sum_i(|a_i|+\|d_i\|^2)\dd s$.
+Include the bounded overshoot. In J enlarge the velocity interval by
+the bound on $|h|$ on the stopped strip for the shifted evaluations.
+Approximate $\psi$ together with its derivatives through order two
+on the resulting compact sets
+by finite sums of such products, using a common spatial cutoff.
+For the jump terms use the first and second derivative errors times
+$|h|+|l|$ and $(|h|+|l|)^2$ respectively. The
+cone and mass bound give convergence of the drift integrals and, by
+the isometry and maximal inequality, uniform convergence in probability
+of the martingales on stopped intervals. The defect integrals converge
+uniformly there by finiteness of $\mu$. This proves the formula upon
+removing the stops. For convex tests, apply \eqref{hessian} at fixed $(t,x,Y_t)$
+and take good times from above. The cone, compact support and
+right continuity of $Y$ make the change of test in that limit harmless.
+\end{proof}
+
+The formula only uses one time derivative and derivatives through
+order two in $(\xi,y)$, together with the spatial derivative. It
+therefore holds with just these derivatives continuous, by local
+smoothing. It also holds on a deterministic interval starting at
+$t_0$ for a test profile chosen measurably at $t_0$. Use the
+$\chi_{t_0}^+$ pairing as the initial value and the defect on
+$(t_0,t]$. For a simple $\F_{t_0}$-measurable choice, multiply each
+increment identity by its event indicator. For a general measurable
+profile in the indicated derivative topology, localize the norms,
+support and parameter range, and approximate by simple choices in
+these norms. The initial pairing error is bounded by $M$ times the
+uniform error. The preceding drift, defect and martingale estimates
+apply unchanged. Only at good starting times can the initial pairing
+be replaced by the state value without further argument.
+
+The assertion concerns each specified adapted process. For a jointly
+measurable family of profiles with deterministic starting parameter
+$t_0$ and jointly predictable integrands after each start, the same
+proof holds for almost every start by Fubini. Indeed, after truncation
+of the bounds, simple predictable approximations converge in the
+isometry integrated also in $\dd t_0$. The maximal inequality gives
+jointly measurable versions by a subsequence, and exhaustion removes
+the truncations. This argument does not permit a future-dependent
+parameter in an It\^o integrand.
+
+\subsection{Joint laws and deterministic restart times}\label{sec:jointlaws}
+We now keep the defect as an explicit coordinate. This makes it
+possible to pass to a limit of solution laws and to specify which
+part of the defect is retained at a restart.
+
+Fix $T<\infty$. Use the space-time and path coordinates of
+Section~\ref{sec:compact} on $[0,T]$, together with the driver
+coordinates there. Adjoin the nonnegative Radon measures on
+$[0,T)\times\R^2$ with the vague topology. This countable product
+of Polish spaces is our canonical space. The entropy tests vanish
+near $T$, so no terminal atom is specified. For conclusions on a
+closed strip one can first work on a longer interval. For a
+deterministic initial state with all $H_p$ finite, a solution law
+on this interval is the joint law in Definition~\ref{solution},
+with \eqref{bound} on this horizon, using $[0,T)$ for the defect.
+The two affine equations are imposed in integrated form up to
+and including $T$, so the terminal state is fixed by its weak
+left trace almost surely at this deterministic endpoint.
+
+\begin{proposition}[Closure of joint solution laws]\label{jointclosure}
+Fix the problem, the coefficient satisfying \eqref{growth}, the
+damping and the driver law. Suppose deterministic data $U_{0j}$
+of positive finite mass converge in $L^1(\R;\R^2)$ to admissible
+data $U_0$ of positive mass, with $\sup_j H_p(U_{0j})<\infty$
+for every even $p\ge2$. For each $j$ take any solution law in the
+class just defined. Then the joint laws are tight and every weak
+limit is a solution law from $U_0$. A common invariant region and
+a common closed velocity support for the defects pass to the limit.
+\end{proposition}
+\begin{proof}
+The assumed bounds imply finiteness of $H_p(U_0)$ by lower
+semicontinuity. We first make the bounds of the individual laws
+uniform. For any one such law, with initial state $V$,
+\begin{equation}\label{lawbound}
+ \E\left[
+ \sup_{t\le T}H_p(U(t))^q+
+ \left(\int_{[0,T)\times\R^2}g_p''(\xi)\,\dd\mu\right)^q
+ \right]\le C_{T,p,q}H_p(V)^q .
+\end{equation}
+The constant depends also on the fixed equation and growth bounds.
+Indeed, first remove spatial cutoffs in \eqref{entropy} for $g_p$.
+The flux error tends to zero using the individual estimate for
+$H_{p+2}$. The absolute integrated drift, the norm of the integrated
+martingale coefficient and, in J, its essential supremum in the
+mark are all at most $C_{T,p}H_p$, by Taylor's formula and
+\eqref{growth}. Thus the work converges by the isometry.
+The global balance dominates the state entropy at each $t<T$
+as in \eqref{energybalance}. For $q\ge2$, the maximal inequality
+and the argument of Lemma~\ref{mom} now give \eqref{lawbound}
+on every shorter interval with the same constant. Let the upper
+endpoint increase to $T$, using weak lower semicontinuity at $T$.
+For $1\le q<2$ use the bound at $q=2$. Since
+$g_p''\ge c_p(1+|\xi|)^{p-2}$, this proves the required uniformity.
+
+The initial densities are
+uniformly tight by $L^1$ convergence. The mass equation gives
+\eqref{tail} with the corresponding initial tails, so the
+conservative traces have uniformly small spatial tails in
+probability, using Cauchy--Schwarz for the momenta.
+
+The compactness proof of Section~\ref{sec:compact} applies directly
+to these solutions. For a compact generator the variation term
+is controlled by $\|g''\|_\infty\mu_j$ after projection to
+space-time, together with a drift bounded by $C\rho_j\Lambda_j^2$.
+The work satisfies $\|\mathcal I_g\|\le C\rho_j\Lambda_j$ by
+the mean value theorem, giving the same Fourier estimate. The
+affine identities give the stopping-time estimates without any
+auxiliary clocks. The defect coordinates are tight since bounded
+total mass gives relative compactness for vague convergence and
+the total masses are bounded in expectation.
+
+Represent a convergent subsequence jointly. The state and driver
+have the consistency and path properties proved in
+Section~\ref{sec:compact}, including independence of future
+increments from the past of these two coordinates. We initially
+use only their augmented filtration. The initial traces are the
+prescribed ones by path convergence at zero. For the defect, the
+integral of each nonnegative continuous weight is lower
+semicontinuous by exhaustion with compact cutoffs. Thus Fatou's
+lemma gives \eqref{bound} for the limit, using the state argument
+there as well. The convex state constraint and the closed measure
+support constraint pass by weak lower semicontinuity and vague
+convergence, respectively.
+
+For $g''\in C_c(\R)$ and a fixed $\phi$, the right side of
+\eqref{entropy} passes by vague convergence. The deterministic
+terms on the left converge in $L^1$ by \eqref{vacuum} and
+\eqref{ab}, the latter applied also at time zero with spatial
+integration only. The lagged sums of Section~\ref{sec:identify}
+give convergence in probability of the work with the actual
+driver of each law. This argument also covers the affine generators.
+Their integrated equations extend to $T$ by the absence of
+deterministic jumps in the limiting state and work, using the
+oscillation estimate of Section~\ref{sec:compact} on the last
+interval $[T-h_0,T]$.
+On a countable core the limiting identities therefore hold
+simultaneously. Section~\ref{simult} identifies the limiting
+measure coordinate with the unique measure reconstructed from
+the state and driver and extends the identities to polynomial
+curvatures. In particular its past is measurable in the augmented
+filtration already used. This proves the claimed independence for
+the full triple without invoking continuity of restriction of a
+measure at times carrying atoms. The trace argument above applies
+to the resulting law.
+\end{proof}
+
+\paragraph{A measurable choice on one fixed interval.}\label{lawchoice}
+Let $\mathcal D$ consist of admissible $L^1$ data of positive mass
+with all $H_p$ finite. Give it the metric induced by the embedding
+$V\mapsto(V,H_2(V),H_4(V),\ldots)$ in the countable product of
+$L^1$ and real lines. Its Borel sets are the original trace Borel
+sets since each extended $H_p$ is lower semicontinuous.
+For fixed $T$ let $\mathcal C_T(V)$ denote all the solution laws
+above. Each value is nonempty. Indeed, truncate $V$ to
+$\{|u|+\rho^\theta\le j\}$, putting vacuum elsewhere, and apply
+Theorem~\ref{main} or~\ref{mainJ} and Proposition~\ref{jointclosure}.
+The same proposition gives compact values and shows that
+\[
+ \{V\in\mathcal D:\mathcal C_T(V)\cap F\ne\varnothing\}
+ \quad\text{is closed}
+\]
+for every closed set $F$ of laws. Along any convergent sequence
+of such data the initial moments are bounded, so laws chosen in
+the intersection admit a subsequential limit still in $F$.
+To select a law, use a countable dense set of centers in a
+compatible complete metric on the space of probability laws.
+At step $k$ take the first closed ball of radius $2^{-k}$ whose
+intersection with all previously selected balls still meets
+$\mathcal C_T(V)$. These choices are Borel by the closed-set test
+and countability of the possible histories. The centers converge
+to a Borel choice in $\mathcal C_T(V)$. This construction also
+applies on any fixed shifted interval with the shifted coefficients.
+
+\begin{proposition}[Conditioning and concatenation]\label{cutlaw}
+Let a solution law as above be given and let $0<s<T$ be deterministic
+with $\mathcal E(s)=\mathcal E^+(s)$ almost surely. Condition on the
+raw canonical past through $s$, including the defect through $s$.
+For almost every past the conditional future, with driver increments
+after $s$ and defect restricted to $(s,T)$, is a solution law from
+$U(s)$ for the coefficients at their original times.
+
+Conversely one may retain this past law and use any measurable
+kernel of such continuation laws from $U(s)$. Concatenation
+gives a solution law with
+defect
+\[
+ \mu_{\rm past}\big|_{[0,s]\times\R^2}
+ +\mu_{\rm future}\big|_{(s,T)\times\R^2},
+\]
+where both measures use the original time coordinate.
+\end{proposition}
+\begin{proof}
+The past and future are Borel restrictions to standard Borel
+spaces, so regular conditional distributions exist. We first
+identify the boundary term. For a spatial test $\varphi$ and a
+generator $g$ in a countable determining family, denote by
+$A_{\varphi,g}^+$ the right-continuous scalar balance of
+$\int\varphi\eta_g(U)\,\dd x$ obtained from \eqref{entropy}.
+By \eqref{strongcut} the conservative states converge strongly
+from the right at $s$. For any generator with polynomial curvature
+the same convergence holds locally in $L^1$ for its entropy.
+Indeed, bounded kinetic ranges give bounded continuous truncated
+observables, extended by zero on vacuum, and a higher $H_p$
+bounds the discarded integral by $C/R$ at cutoff $\Lambda=R$,
+uniformly in time on that path. Taking good times from above gives
+\[
+ A_{\varphi,g}^+(s)=\int\varphi\eta_g(U(s))\,\dd x .
+\]
+Subtracting the balance through $s$ therefore starts the future
+with the actual state, leaving any defect atom at $s$ in the past.
+
+For the conditional laws, test the conditional characteristic
+function of each future driver increment against a countable
+determining algebra of intervening past evaluations, multiplied
+by an arbitrary bounded function of the past through $s$. Use
+rational times together with $s,T$, rational frequencies and the
+countable ring of finite-measure mark sets in J. Disintegration,
+followed by a monotone
+class argument and right continuity, gives the independent
+increment property under almost every conditional law. The
+countable moment bounds transfer by conditional expectation.
+To identify each work integral on $(s,T]$, take the lagged sums
+on this interval with a subsequence of summable mean square
+errors, both for the integrands and for the integrals. The errors
+remain summable under almost every conditional law. The conditional
+isometry identifies the same limit with its It\^o integral.
+This argument on a countable core transfers the increment
+identities, and Section~\ref{simult} gives all tests with the
+restricted defect. The new initial defect is zero.
+
+For the converse, concatenate the driver by adding the future
+increments to its value at $s$, or by adjoining the future marks
+in J. The conditional characteristic functions on the two sides
+of $s$ give the independent increment property, by conditioning
+first at $s$ for an interval crossing the cut. The states match
+at $s$ and the new path has the required one-sided limits.
+By \eqref{lawbound} on the remaining interval, the continuation
+moments are bounded by $C_{T,p,q}H_p(U(s))^q$, integrable under
+the past law.
+For each future work coefficient the lagged sums converge in
+mean square under the mixture by the integrated moment bounds
+and the isometry. A subsequence with summable errors identifies
+the integral with the continuation integral for almost every
+past. Adding the two balances now cancels the state terms at
+$s$. Indeed, the past terminal term is $A_{\varphi,g}^+(s)$
+and the continuation has the prescribed strong initial trace.
+The combined measure is adapted and nonnegative, and the
+countable identities again extend to all tests. This proves the
+claim.
+\end{proof}
+
+The admissible deterministic cuts form a full Lebesgue measure
+set for each given law. The proof gives no common set of cuts
+for an arbitrary uncountable family of laws and no selection
+with the Markov property.
+% --- sections/07.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 07  |  Finite-energy data without a velocity bound
+
+\section{Finite-energy data without a velocity bound}\label{finite}
+The energy controls quadratic velocity moments, whereas the
+mechanical flux has cubic growth. We therefore pass first to
+generators with compactly supported second derivative. A local cubic estimate gives uniform integrability of the quadratic
+observables. We restore the full energy balance on the limiting fields.
+
+\begin{theorem}[Finite mass and energy]\label{energy}
+Assume the measurability and gas-state continuity of Section~1,
+\eqref{growth} for the chosen driver, $\alpha\ge0$, deterministic data $\rho_0\ge0$, $0<M=\int\rho_0<\infty$, $m_0=0$ on vacuum, and
+\[
+ E_0=\int\left(\frac{m_0^2}{2\rho_0}+\frac{\kappa}{\gamma-1}\rho_0^\gamma\right)<\infty .
+\]
+Here the kinetic term is zero on vacuum.
+For each of \eqref{eqB} and \eqref{eqJ} separately, under its own
+growth hypothesis, there is a martingale solution with the mass,
+path and strong trace properties of Theorem~\ref{main} for B or
+Theorem~\ref{mainJ} for J, respectively. In Definition~\ref{solution} replace the generator class by $C^2$ functions of bounded curvature and require only finite unweighted defect on each finite strip. In this sense \eqref{entropy} holds with a single nonnegative measure, including for the mechanical energy. For each $q<\infty$, $q\ge1$, $T<\infty$ and compact spatial interval $K$, the following quantities belong to $L^q(\Omega)$.
+\begin{equation}\label{ene}
+ \sup_{t\le T}H_2(U(t)),\quad\mu([0,T]\times\R^2),\quad
+ \int_0^T\!\!\int\rho^{\gamma+1},\quad
+ \int_0^T\!\!\int_K \rho\Lambda^3 .
+\end{equation}
+In J the jump rule \eqref{atom} and absence of defect atoms at
+Poisson points continue to hold. In both cases there is no initial
+defect atom.
+\end{theorem}
+
+\subsection{Two additional integrability estimates}
+Set $U_{0j}=U_0\ind_{\{|u_0|+\rho_0^\theta\le j\}}$, discarding finitely many indices so that $0<M_j=\int\rho_{0j}\uparrow M$. The initial momenta converge in $L^1$ since $\int|m_0|\le(2ME_0)^{1/2}$. Apply Theorem~\ref{main} for B and Theorem~\ref{mainJ} for J.
+In the chosen problem let $U_j$ be the resulting solutions and
+$\mu_j$ their defects. The drivers are now cylindrical Brownian
+motions in B or untruncated Poisson measures in J. These are no
+longer the impulse approximations. Expectations before representation refer to their respective probability spaces. Write $X_j=H_2(U_j)=M_j+2\mathcal E_j$ for the state functional.
+In the supremum estimate below, use $M_j+2\mathcal E_j^+$ for the
+balance. It dominates $X_j$ at every trace and agrees with $X_j$
+almost everywhere, so all time integrals may use $X_j$.
+
+For any generator with bounded curvature and $g(0)=g'(0)=0$,
+Taylor's formula gives $|\mathcal A_g|+\|\mathcal I_g\|\le
+ C_T\|g''\|_\infty\rho\Lambda^2$ in either case. More precisely in J,
+\[
+ \int_Z|R_hg|\dd\nu+ \|D_hg\|_{L^2(\nu)}+
+              \|D_hg\|_{L^\infty(\nu)}\le C_T\|g''\|_\infty\rho\Lambda^2.
+\]
+Use these estimates for the mechanical energy. In J interpolate the last two
+bounds for every power $\ge2$. In the global balance of Section~\ref{last} the It\^o correction and the norm of the work coefficient are bounded by $C_T X_j$. For $q\ge2$, the martingale maximal inequality and H\"older's inequality therefore give, for $t\le T$,
+\[
+ \E\!\left[\sup_{s\le t}X_j(s)^q+\mu_j([0,t]\times\R^2)^q\right]
+ \le C_{T,q}\left((M+2E_0)^q+
+         \int_0^t\E\sup_{a\le s}X_j(a)^q\,\dd s\right).
+\]
+All quantities are integrable at fixed $j$ by \eqref{bound}. Gronwall's lemma gives the first two estimates in \eqref{ene} uniformly in $j$, also for $1\le q<2$ by H\"older's inequality. We suppress $j$ in the next two arguments.
+
+\paragraph{Pressure.}
+Write $b$ for the coefficient of the chosen problem. The work
+$\mathcal M_t$ is always interpreted in the corresponding space
+$\HH$. For higher jump moments use also the same spatial estimates
+with the essential supremum norm in the mark.
+Put $C(t,x)=\int_{-\infty}^x\rho(t,y)\dd y$. Then $0\le C\le M$, $C_x=\rho$ and $C_t=-m$. The last equality follows by integrating the mass equation. A possible spatial constant vanishes by translating compact tests to $-\infty$. For $\mathcal J(t)=\int C m$ the product identity is
+\begin{equation}\label{press}
+ \dd \mathcal J=\left(\kappa\int\rho^{\gamma+1}-\alpha \mathcal J\right)\dd t+
+                 \dd\mathcal M_t\left(\int C\rho b\,\dd x\right).
+\end{equation}
+Denote spatial convolution by a superscript $\eps$, write $F=\rho u^2+\kappa\rho^\gamma$, and take a smooth compact cutoff $\zeta$. The process $C^\eps$ has finite variation in time with derivative $-m^\eps$. Its initial value follows from narrow continuity. The product rule and integration by parts give
+\begin{align*}
+ \dd\int\zeta C^\eps m^\eps
+ &=\left[\int\zeta\big(\rho^\eps F^\eps-(m^\eps)^2
+                  -\alpha C^\eps m^\eps\big)
+         +\int\zeta' C^\eps F^\eps\right]\dd t\\
+ &\quad+\dd\mathcal M_t\left(\int\zeta C^\eps(\rho b)^\eps\,\dd x\right).
+\end{align*}
+At fixed $j$ the state estimates \eqref{bound} and \eqref{ab} give local product $L^2$ integrability of $\rho,m,F,\rho b$, the last with values in $\HH$. Thus the deterministic products converge in $L^1$ and, since $|C^\eps|\le M$, the stochastic coefficient converges in the isometry. More precisely,
+first replace $(\rho b)^\eps$ by $\rho b$ in local $L^2(\HH)$ and then
+use dominated convergence against $\rho b$ for $C^\eps-C$. The identity $\rho F-m^2=\kappa\rho^{\gamma+1}$ gives the cancellation.
+
+Choose $0\le\zeta_R\uparrow1$ with $|\zeta_R'|\le c/R$. The cutoff error is bounded by $c_\gamma M R^{-1}\int_0^T X\,\dd t$, and $\int\rho\|b\|\le C_T X$ permits removal of the cutoff in the work term.
+
+This proves \eqref{press} in integrated form at almost every terminal time with the prescribed initial value. Since $|\mathcal J|+\|\int C\rho b\|\le C_{T,M} X$, the maximal inequality applied through $T+1$, and evaluation at good times in $(T,T+1)$, give the third bound in \eqref{ene} uniformly in $j$.
+
+\paragraph{The local cubic flux.}
+Use $g_*(v)=v|v|/2$, as in \cite[Lemma 7.3]{CHW}. It has $|\eta_{g_*}|\le e$, and
+\begin{equation}\label{cubic}
+ q_{g_*}\ge c_\gamma\rho(|u|+r)^3 .
+\end{equation}
+In fact, on gas, $2q_{g_*}/\rho=u\av{v|v|}+\theta r\av{zv|v|}$. The first term is nonnegative and strictly positive if $u\ne0$ by symmetry and strict monotonicity. The second has the same properties when $r>0$ by pairing opposite $z$. Use homogeneity and compactness on $|u|+r=1$.
+
+Choose $0\le\psi\in C_c^\infty(\R)$ equal to one on $K$, set $\Psi(x)=\int_{-\infty}^x\psi(y)\dd y$, and take a nonnegative smooth time cutoff $\tau$ equal to one on $[0,T]$ and supported in $[0,T+1)$. Use the smooth generators
+\[
+ g_n''(v)=v/\sqrt{v^2+n^{-2}},\qquad g_n(0)=g_n'(0)=0 .
+\]
+Then $|g_n''|\le1$, $|g_n'|\le|v|$, $|g_n|\le v^2/2$ and $g_n\to g_*$. Test \eqref{entropy} with $\tau\Psi\zeta_R$. At fixed $j$, $\int_0^{T+1}\int\rho\Lambda^3<\infty$ by the higher state moments, so the term with $\zeta_R'$ vanishes as $R\to\infty$. The remaining terms pass by domination and the isometry. The absolute defect contribution is at most $\|\tau\Psi\|_\infty\mu([0,T+1]\times\R^2)$. The initial and time derivative terms are bounded by $c\sup_{t\le T+1}X(t)$, and the absolute integrated drift and the norm of the work coefficient at each time by $c X(t)$. Hence $\iint\tau\psi q_{g_n}$ is bounded in every finite probability norm independently of $j,n$.
+
+At fixed $j$ the flux integrals converge by domination as $n\to\infty$. Fatou's lemma, \eqref{cubic} and the mass bound give the last estimate in \eqref{ene} uniformly in $j$.
+
+\subsection{Compactness with only the energy bound}
+For $g\in C_c^2(\R)$ supported in $[-S,S]$ the kinetic integration takes place on $|u+rz|\le S$. The probability of this interval of $z$ is at most $C_S(1+r)^{-\omega}$, $\omega=\min(1,1+\lambda)$. For $r\ge1$ use the length bound $2S/r$ and integrate the possible endpoint singularity. For $r<1$ use total mass one. On a nonempty interval $|u|\le S+r$. Hence
+\[
+ |\eta_g|+|q_g|+|A_g|\|b\|
+ \le C_{g,T}\rho(1+r)^{1-\omega}
+ \le C_{g,T}(\rho+\rho^d),\qquad d=\max(1,(\gamma+1)/4).
+\]
+In J the same bound holds for $\|D_hg\|_{L^2(\nu)}$. If
+$|u|\le 2(S+r+1)$, the angular average of $|g'|$ at \emph{any}
+translated velocity is $\le C_{g,S}(1+r)^{-\omega}$, by the interval
+estimate. Integrate the first derivative along $h$ and use
+\eqref{growth}. Otherwise $\eta_g(U)=0$, and the shifted term
+vanishes unless $|h|\ge |u|/2$. That mark set has measure at most
+$4\|h\|^2/|u|^2\le C_T$, giving the bound $C_{g,T}\rho$.
+The same bound holds in $L^\infty(\nu)$, directly from
+$|D_h g|\le 2\rho\|g\|_\infty$. This last estimate is used for
+higher moments only, since by itself it gives no $L^2(\nu)$ bound
+at infinite activity.
+Choose $2<l<(\gamma+1)/d$, possible for every $\gamma>1$. The pressure estimate bounds the currents in $L^l(\Omega\times[0,T]\times K)$ and $\mathcal I_g$ in $L^2(\Omega\times[0,T]\times K;\HH)$. The finite variation part is controlled by
+\begin{align*}
+ \int\left(\alpha|u A_g|+|\mathcal A_g|\right)\dd x&\le C_{g,T} X,\\
+ \left|\int g''(\xi)\,\mu(\dd t,\dd x,\dd\xi)\right|
+ &\le \|g''\|_\infty\,\mu(\dd t,\dd x,\R)
+\end{align*}
+as an estimate of measures in the second inequality.
+
+The initial boundary term has uniformly bounded total variation. The stochastic estimate and interpolation of Section~\ref{sec:compact} therefore give tightness of $\partial_t\eta_g+\partial_x q_g$ in $H^{-1}_{\loc}$ for each such $g$. The last two estimates in \eqref{ene} give the moment bound for $\rho P(\rho)+|m|^3/\rho^2=\kappa\rho^{\gamma+1}+\rho|u|^3$, with $P(\rho)=\kappa\rho^\gamma$. Thus both conditions of \cite[Theorem~7.3, (7.11)--(7.12)]{CHW} hold. Strong spacetime tightness extends to the initial face since $\int_0^\eps\int_K(\rho_j+|m_j|)\le c\eps\sup_{t\le T}X_j(t)$. The path tightness argument of Section~4 uses only $X_j$.
+In B the term $-\sum_k w_k^2/2$ in the conditional
+characteristic exponent is now exact before passage to the limit. The mass estimate \eqref{tail} holds with the original initial tail on the right, and $M_j\to M$.
+
+On the joint representation space, first transfer the all-time energy bound by convex lower semicontinuity and the two spacetime estimates by almost everywhere convergence along a subsequence and Fatou's lemma. Write $X=H_2(U)$. Observables continuous on gas, zero on vacuum and bounded by $c\rho\Lambda^2$ converge in $L^1(\Omega\times[0,T]\times K)$. Indeed
+\[
+ \sup_j \E\int_0^T\!\!\int_K \rho_j\Lambda_j^2\ind_{\{\Lambda_j>R\}}
+ \le R^{-1}\sup_j\E\int_0^T\!\!\int_K \rho_j\Lambda_j^3 ,
+\]
+and the same bound holds for the limit. On bounded kinetic ranges a continuous cutoff gives bounded observables tending to zero at vacuum, since $\rho\le(2R)^{1/\theta}$ on $\{\Lambda\le2R\}$. This proves the assertion also for $\HH$-valued observables.
+
+We now take $g''\in C_c(\R)$, allowing $g$ itself to have affine tails. Then $g'$ is bounded, $|g(v)|\le c_g(1+|v|)$ and $|q_g|\le c_g\rho\Lambda^2$. The preceding convergence passes the conservative fluxes and all deterministic entropy terms. The initial terms converge by domination. The spatially tested noise coefficients converge in $L^1(\Omega\times[0,T];\HH)$ and hence in $L^2$ by interpolation with the uniform $L^4$
+bound on $[0,T]\times\Omega$ obtained from $\sup X_j$.
+For J the continuity used here is in $L^2(\nu)$ on gas. Indeed
+boundedness of $g^\prime$ gives the increment bound by
+$\|g'\|_\infty |h|$ before multiplication by $\rho$. For the drift,
+the difference of the two scalar Taylor remainders, also before
+multiplication by $\rho$, is bounded for increments $h_1,h_2$ by
+$\|g''\|_\infty(|h_1|+|h_2|)|h_1-h_2|$.
+Cauchy--Schwarz thus handles the change of increment. With the
+increment fixed, use dominated convergence against $|h|^2$ for
+the change of kinetic velocity.
+
+The lagged sums of Section~\ref{sec:identify} identify the work. For each such $g$ and each test $\phi$ the left side of \eqref{entropy} therefore converges in probability. Its limit is nonnegative if $\phi,g''\ge0$, and zero for affine generators.
+
+\subsection{Restoring the mechanical entropy}
+For the simultaneous-test argument of Section~\ref{simult} a single velocity weight suffices. On a bounded open interval $K$ take $V=L^2(\R,(1+|\xi|)^2\dd\xi)$. The kernel $J(v,\xi)$ from Section~\ref{simult} has $V$-norm at most $c\Lambda^{3/2}$. By $H^1_0(K)\hookrightarrow C(\overline K)$ and Minkowski's inequality, the expected quadratic variation of the $H^{-1}(K;V)$-valued stochastic primitive with coefficient $\rho B_k\av{J(v,\cdot)}$ in B or the J coefficient $G^P$ of Section~\ref{simult} is bounded by
+\[
+ C\E\int_0^T\left(\int_K\rho\Lambda^{5/2}\dd x\right)^2\dd t
+ \le C\E\left[\sup_{t\le T} X(t)\int_0^T\!\!\int_K\rho\Lambda^3\right]<\infty.
+\]
+Here we used Cauchy--Schwarz in space. Finiteness follows from the state bounds. Thus the primitive has c\`adl\`ag paths and its distributional time derivative can be paired simultaneously with smooth spacetime tests and all bounded continuous curvatures, which lie in $L^2(\R,(1+|\xi|)^{-2}\dd\xi)$. The affine term uses $\int_K\rho\|b\|\le C_T X$.
+
+The positive-functional construction of Section~\ref{simult} now yields a single adapted nonnegative Radon measure $\mu$ for compactly supported curvatures.
+
+For a bounded continuous curvature $h\ge0$, multiply it by compact cutoffs increasing to one. Their products with $h$ converge in the reciprocal weighted space. The normalized primitives and their first derivatives are bounded by $\|h\|_\infty v^2/2$ and $\|h\|_\infty|v|$, respectively. On the limiting fields the fluxes are dominated locally by $c\|h\|_\infty\rho\Lambda^3$. Dominated convergence on the left and monotone convergence on the right thus give \eqref{entropy} locally for $h$. Positive and negative parts give the general bounded curvature.
+
+To control the defect on the whole line take smooth even $0\le h_N\uparrow1$ of compact support and the corresponding convex primitives $g_N(0)=g_N'(0)=0$, $g_N''=h_N$. At fixed $N$, $|q_{g_N}|\le C_N\rho\Lambda^2$, so the global spatial cutoff can be removed in the balance before increasing $N$. The remaining terms use $|g_N'|\le |v|$, $0\le g_N\le v^2/2$, and are bounded in all finite probability norms by the energy estimates and the martingale inequality independently of $N$. Nonnegative time tests equal to one through $T$ give the global defect bound by monotone convergence.
+
+Finally send $N\to\infty$ in the spatially integrated balance by dominated convergence and the isometry with the bound $C X$ on the work coefficient. This gives the global mechanical identity of Section~\ref{last} without invoking global integrability of the cubic flux. The argument there gives the strong trace and rules out an initial
+defect atom. In J the spatially tested momentum and energy integrands
+have $L^2(\nu)$ norm bounded by $C X$ and hence finite expected
+quadratic variation. On restricting to $Z_i$ the omitted tail tends
+to zero in the isometry by domination. Uniform convergence along a
+subsequence gives \eqref{atom} and the corresponding energy work
+jump at every Poisson point. Compensation of the predictable
+left-energy discrepancy, as in Section~\ref{last}, excludes defect
+atoms at these points. This proves Theorem~\ref{energy}.
+% --- sections/08.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 08  |  Symmetry and the interior of the invariant region
+
+\section{Symmetry and the interior of the invariant region}\label{sym}
+We give a deterministic construction for Lemma~\ref{selection} that
+also preserves reflection. Write
+$\mathcal R U(x)=(\rho(-x),-m(-x))$.
+
+\begin{lemma}[Homogeneous Godunov approximation]\label{godunov}
+For every finite-mass datum in $\K_L$, the mesh sequence in the
+proof is relatively compact in local space-time $L^1$ and each
+limit is
+a $\K_L$-valued solution satisfying the inequalities for all convex
+generators in \eqref{pairs}, with the given initial term. If
+$\mathcal R U_0=U_0$, the solution can be chosen fixed by $\mathcal R$.
+\end{lemma}
+\begin{proof}
+Use the Godunov construction with cell averages $\Pi_h$ on
+$[ih,(i+1)h)$, $i\in\mathbb Z$, starting with $\Pi_h U_0$.
+Between projections at times $t_n=nk$, solve disjoint Riemann problems,
+where $k\asymp h$ and $4k\max(1,\theta)L<h$.
+
+For two gas states the intermediate density $z>0$ and velocity $u_*$
+are given by
+\[
+ u_l-d(z;\rho_l)=u_*=u_r+d(z;\rho_r),\qquad
+ d(z;p)=
+ \begin{cases}
+ z^\theta-p^\theta,&z\le p,\\
+ \big[(P(z)-P(p))(p^{-1}-z^{-1})\big]^{1/2},&z>p,
+ \end{cases}
+\]
+where $P(p)=\kappa p^\gamma$. The outer expressions are strictly
+decreasing and increasing, respectively. If they do not meet at
+positive density, use expansions to vacuum with edge speeds
+$u_l+\rho_l^\theta$ and $u_r-\rho_r^\theta$. With just one gas
+state use its expansion to vacuum. The currents vanish at the vacuum
+edges. For $z>p$, Cauchy--Schwarz applied to
+$\int_p^z\sqrt{P'(s)}\,\dd s/s$ gives $d(z;p)\ge z^\theta-p^\theta$.
+Thus $u_*+z^\theta\le u_l+\rho_l^\theta$ and
+$u_*-z^\theta\ge u_r-\rho_r^\theta$. Along each rarefaction one
+endpoint of the kinetic interval is fixed and the other varies
+monotonically. The waves therefore stay in $\K_L$, as do cell averages
+by convexity. Shock speeds lie between the corresponding characteristic
+speeds by strict convexity of $P$, so the mesh restriction suffices.
+If both states are vacuum the solution is vacuum. Reflection sends
+cell $i$ to cell $-i-1$ up to endpoints and exchanges the two
+wave families. The solver and projection thus commute with $\mathcal R$.
+
+To check entropy dissipation, fix the left state $U_l$ of a shock and
+parametrize its right state $V$ by increasing strength
+$s=|\rho_V-\rho_l|$. The Rankine--Hugoniot speed is
+\[
+ \sigma=u_l\mp
+ \left(\frac{\rho_V}{\rho_l}
+ \frac{P(\rho_V)-P(\rho_l)}{\rho_V-\rho_l}\right)^{1/2},
+\]
+with the minus sign for $\rho_V>\rho_l$ and the plus sign for
+$\rho_V<\rho_l$. The secant slope increases with $\rho_V$, hence
+$\sigma'(s)<0$ on both branches. With jumps taken right minus left,
+let $\mathcal F(U)$ denote the conservative flux. Differentiating
+$[\mathcal F]=\sigma(V-U_l)$ gives
+$(D\mathcal F(V)-\sigma I)V'=\sigma'(V-U_l)$.
+Since $Dq=D\eta\,D\mathcal F$, it follows that
+\[
+ \frac{\dd}{\dd s}([q]-\sigma[\eta])
+ =\sigma'(s)\big(\eta(U_l)-\eta(V)-D\eta(V)(U_l-V)\big)\le0
+\]
+for convex $\eta$. The factor multiplying $\sigma'$ is $\eta(U_l\mid V)\ge0$. The expression being differentiated starts at zero.
+
+Let $V_n$ be the state just before the $n$th projection and
+$Z_n=\Pi_h V_n$. Mass is conserved on every slab by the mass equation
+and bounded propagation speed, and at each projection by averaging.
+The total mechanical loss on shocks and at projections is bounded by
+$\int e(U_0)$. In particular, with $a=\max(2,\gamma)$,
+\begin{equation}\label{projectionloss}
+ \sum_{n\ge1}\|V_n-Z_n\|_{L^a(\R)}^a
+ \le C_L\sum_{n\ge1}\int\big(e(V_n)-e(Z_n)\big)
+ \le C_L\int e(U_0).
+\end{equation}
+Indeed, relative to a nonempty cell average
+$(\bar\rho,\bar\rho\bar u)$, the internal energy remainder dominates
+$c_L|\rho-\bar\rho|^a$ by integration of its second derivative.
+The kinetic remainder is $\rho|u-\bar u|^2/2$, which controls
+$|\rho(u-\bar u)|^a$ on the cone. The affine terms integrate to zero
+on each cell, and an empty cell has zero loss.
+More explicitly the internal remainder is
+\[
+ \kappa\gamma(\rho-\bar\rho)^2
+ \int_0^1 (1-s)(\bar\rho+s(\rho-\bar\rho))^{\gamma-2}\,\dd s .
+\]
+For $1<\gamma\le2$ the density upper bound suffices. For
+$\gamma>2$ use $1/4\le s\le3/4$, where the interpolated density
+is at least $|\rho-\bar\rho|/4$. Finally
+$|m-\bar\rho\bar u|\le|\rho(u-\bar u)|+L|\rho-\bar\rho|$.
+These estimates prove \eqref{projectionloss} for both components.
+
+The vacuum state requires no entropy derivative in this calculation.
+A shock of positive strength has two gas states. At a rarefaction
+edge all currents tend to zero since the kinetic range is bounded
+and each current has a density factor.
+
+For any $g\in C^2([-L,L])$ the shock terms and the projection terms
+$\eta_g(Z_n)-\Pi_h\eta_g(V_n)$ are bounded in total variation by
+the corresponding mechanical losses times $\|g''\|_\infty$, by the
+convex comparison in \eqref{sign}. The remaining distribution is
+\[
+ R_h=\sum_{n\ge1}\delta_{t_n}(\Pi_h-I)\eta_g(V_n).
+\]
+For a smooth test $\phi$ in a fixed bounded cylinder put
+$w=(I-\Pi_h)\phi$. The time trace inequality on $[t_{n-1},t_n]$
+and the cell Poincar\'e inequality imply
+\[
+ \sum_{n\ge1} k^{-1}\|w(t_n)\|_2^2
+ \le C\iint(k^{-2}|w|^2+|w_t|^2)
+ \le C\|\nabla_{t,x}\phi\|_2^2 .
+\]
+Since $w$ has zero cell averages, we can subtract $\eta_g(Z_n)$
+from $\eta_g(V_n)$ in this pairing. The entropy is Lipschitz on
+$\K_L$ because its two conservative derivatives on gas are
+$\av{g(v)+(\theta rz-u)g'(v)}$ and $\av{g'(v)}$, both bounded.
+Thus on a fixed slightly larger cylinder $[0,T]\times K$,
+\[
+ \sum_{0<t_n\le T} k
+ \|\eta_g(V_n)-\eta_g(Z_n)\|_{L^2(K)}^2
+ \le C_{T,K,g,L}\left(k\sum_{n\ge1}\|V_n-Z_n\|_a^a\right)^{2/a}
+ \longrightarrow0 .
+\]
+Cauchy--Schwarz gives $R_h\to0$ in $H^{-1}_{\loc}$.
+
+The full productions are divergences of bounded currents. The
+measure compactness and interpolation argument of Section~\ref{sec:compact} therefore
+gives compactness in $H^{-1}_{\loc}$. The moment condition of
+\cite[Theorem~7.3]{CHW} is immediate on the cone. Applying that
+theorem to point masses yields a strongly convergent subsequence in
+local spacetime $L^1$. Boundedness permits passage up to time zero,
+where $\Pi_h U_0\to U_0$ locally in $L^1$. For convex generators both
+loss terms have the required sign, while for affine ones both vanish.
+This proves the equations and inequalities. Distributional continuity
+of the conservative traces follows from the bounded fluxes and extends
+any reflection identity to every time.
+Only the compactness implication in Section~\ref{sec:compact}
+is used in this deterministic step. Its hypotheses here follow
+from the preceding projection estimate and the invariant region,
+independently of the stochastic construction.
+\end{proof}
+
+\begin{proposition}[Pathwise reflection symmetry]\label{odd}
+Suppose $\mathcal R U_0=U_0$ and, on gas, for almost every $(t,x)$,
+$b(t,-x,\rho,-u)=-b(t,x,\rho,u)$ in the selected space $\HH$.
+In Theorems~\ref{main}, \ref{mainJ}
+and~\ref{energy} the solution can be chosen so that almost surely
+$\mathcal R U(t)=U(t)$ for every $t\ge0$.
+\end{proposition}
+\begin{proof}
+Use the Borel evolution of Lemma~\ref{selection} at every restart.
+In B at a mark $(k,\pm)$ the velocity increment at $-x$ is the negative
+of the one at $x$ \emph{for the same sign and coordinate}. In J the
+physical jump has the same property for the same mark by Fubini,
+and its integrated compensation is odd. Friction also preserves
+oddness. Thus on each approximating
+sample path the reflection identity holds at all times, by induction over the finitely many active marks on each approximating strip. Its constraint is closed in the local
+distributional path topology and so passes to the joint limit.
+The truncations in Section~\ref{finite} commute with reflection.
+There one starts from the symmetric solutions just obtained, and
+passes the same closed constraint a second time. No reflection or
+sign change of the driver is made.
+
+The kinetic measure can also be read on these same paths. Put
+$\check g(v)=g(-v)$ and $\check\phi(t,x)=\phi(t,-x)$. On a
+symmetric state $D(\check\phi,\check g)=D(\phi,g)$ because the flux and
+the velocity derivative each acquire a minus sign, cancelled by
+the spatial derivative or the odd acceleration and friction.
+For the nonlocal terms use $-v-h=-(v+h)$.
+For the work this follows first by the isometry on a countable
+core and then by continuity. Uniqueness of the representing measure
+in Section~\ref{simult} gives invariance of $\mu$ under
+$(t,x,\xi)\mapsto(t,-x,-\xi)$.
+\end{proof}
+
+\begin{proposition}[Strict interiority on gas]\label{strict}
+Assume \eqref{cone} and $U_0\in\K_{L-\eps}$ almost everywhere for
+some $\eps>0$. For any cone-valued solution of Theorem~\ref{main}
+or Theorem~\ref{mainJ},
+almost surely at every finite time, $|u|+\rho^\theta<L$ almost
+everywhere on gas.
+\end{proposition}
+\begin{proof}
+Fix $a>\lambda+1$ and $0<\delta\le1$. On $[-L,L]$ set
+\[
+ g_\delta(v)=(L+\delta-v)^{-a}+(L+\delta+v)^{-a},
+ \qquad Y_\delta(t)=\int\eta_{g_\delta}(U(t)).
+\]
+Continue the generator by the endpoint Taylor polynomials of
+degree two. The extension is convex and $C^2$.
+Since $L-|u|-r\le L-|v|$ at each kinetic velocity, differentiation
+and \eqref{cone} give
+\[
+ \|\mathcal I_{g_\delta}\|_{\HH}+|\mathcal A_{g_\delta}|
+ \le C_{a,T}\eta_{g_\delta}
+\]
+uniformly in $\delta$. In B use $d/(L+\delta\pm v)\le1$ first
+on each first derivative and then twice on each second derivative.
+In J the constants also depend on $\eta$. Indeed, for $0\le b\le1$,
+$L+\delta\pm(v+bh)\ge(1-\eta)(L+\delta\pm v)$.
+The first and second Taylor bounds therefore use only $\|h\|/d$
+and its square, with both increments zero when $d=0$.
+Friction contributes a nonpositive term by
+evenness and convexity in $u$. For fixed $\delta$ the entropy and
+flux are bounded by $C_{\delta,L}\rho$, so spatial cutoff removal
+and omission of the nonnegative defect yield
+\[
+ Y_\delta(t)\le 2M\eps^{-a}
+   +C_{a,T}\int_0^t Y_\delta(s)\dd s+N_\delta(t),\qquad
+ \dd\langle N_\delta\rangle_t\le C_{a,T}Y_\delta(t)^2\dd t ,
+\]
+where $N_\delta$ is the integrated work martingale. The first bound
+holds first at almost every time and then at all traces by weak
+lower semicontinuity and right continuity of the right side. As
+$Y_\delta\le C_{\delta,L}M$, we may square, take suprema and apply
+the martingale maximal inequality followed by Gronwall's lemma to get
+$\E\sup_{t\le T}Y_\delta(t)^2\le C_{a,T,\eps}M^2$.
+Monotone convergence along $\delta\downarrow0$ and a countable
+exhaustion in $T$ give finite limiting entropy at all times on one
+event of full probability. At a positive-density boundary state
+the limiting kinetic average dominates a positive multiple of
+$\int_0^c y^{\lambda-a}\dd y$ near the touching endpoint, with $y$
+the distance to that endpoint in $z$. This integral diverges, proving
+the assertion.
+\end{proof}
+
+\begin{corollary}[Cone solutions for diffusion asymptotics]\label{bridge}
+Take $\alpha=\kappa$, let the data in \eqref{data} lie in $\K_L$,
+and let $\zeta\ge0$. On the gas in $\K_L$, assume the measurability
+and continuity specified before \eqref{growth}, the corresponding
+condition in \eqref{cone}, and the bound
+\[
+ \begin{cases}
+  \|B\|_{\ell^2}\le C(1+t)^{-\zeta} &\text{in B},\\
+  \|h\|_{L^2(\nu)}+\|h\|_{L^\infty(\nu)}\le C(1+t)^{-\zeta}
+       &\text{in J}.
+ \end{cases}
+\]
+For the chosen driver there is a martingale solution with predictable
+left states and weakly continuous $L^2(\R)$ density. Its momentum
+is weakly continuous in $L^2(\R)$ in B and weakly c\`adl\`ag in J.
+On a single full-probability event the following properties hold.
+\begin{enumerate}
+\item The state lies in $\K_L$ at every time, mass is conserved,
+and both laws hold against compact smooth spatial tests as
+semimartingale identities, continuous in B and c\`adl\`ag in J. The common adapted defect of
+\eqref{entropy} is supported in $|\xi|\le L$ and serves all $C^2$
+generators.
+\item For each $q>0$ with $\int|x|^q\rho_0<\infty$,
+\[
+ \int |x|^q\rho(t,x)\dd x
+       \le\int (|x|+Lt)^q\rho_0(x)\dd x .
+\]
+\item With reflection-compatible data and coefficients as in
+Proposition~\ref{odd}, this solution can be chosen even in density
+and odd in momentum at every time. Its total momentum and
+mass-averaged acceleration vanish (the latter for almost every time),
+and its barycenter vanishes if the initial first moment is finite.
+If the data lie in $\K_{L-\eps}$ for some $\eps>0$, the strict
+conclusion of Proposition~\ref{strict} holds for this same choice.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If necessary set the coefficient to zero outside the cone.
+The margin bounds ensure continuity across the gas boundary of
+the cone and the extension satisfies \eqref{growth}. Apply
+Theorem~\ref{main} or Theorem~\ref{mainJ}, using
+Proposition~\ref{odd} for the symmetric choice.
+Mass and the cone give
+$\|\rho(t)\|_2^2+\|m(t)\|_2^2\le (1+L^2)L^{1/\theta}M$.
+Distributional right continuity and existence of left limits thus
+give the asserted weak path properties. The affine work has
+c\`adl\`ag local $H^{-1}$ paths by Section~\ref{simult}. Testing a
+countable core and using right continuity gives simultaneous versions.
+The parameter rule of Lemma~\ref{paramlaw} is available for each
+specified adapted shift. Testing continuity with moving half-line
+cutoffs gives
+$\int_{|x|>R+Lt}\rho(t)\le\int_{|x|>R}\rho_0$ for $R\ge0$.
+Use rational radii and times first, then narrow continuity and
+absence of spatial atoms. For $0<z<Lt$ use the bound $M$ on the
+tail at $z$ and for $z\ge Lt$ use the initial tail at $z-Lt$.
+Integrating against $qz^{q-1}\dd z$ gives
+the moment claim. The cancellations in the last assertion follow
+by oddness, and the strict conclusion by Proposition~\ref{strict}.
+\end{proof}
+
+In particular a coefficient
+$(1+t)^{-\zeta}(1-(|u|+\rho^\theta)/L)_+\,A(t,x,\rho,u)$
+is covered if $A$ has the indicated measurability and continuity
+and a uniform $\HH$ bound, with the additional restriction
+$\|A\|_{L^\infty(\nu)}\le\eta L$ in J. The multiplier is positive almost everywhere on gas
+at each trace for strictly interior initial data with a uniform
+margin. The argument for left traces uses good times increasing to
+the observation time and the left limit of the balance. This does not assert a uniform positive lower bound.
+% --- sections/09.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 09  |  Range of the results and examples
+
+\section{Range of the results and examples}\label{examples}
+\paragraph{Large data and vacuum.}
+One can truncate to the sets $\{|u_0|+\rho_0^\theta\le j\}$, putting vacuum elsewhere. If all weighted moments in the statement following Theorem~\ref{mainJ} are finite, these data converge in the initial entropy terms by domination. Initial mass tails are controlled by those of $\rho_0$, and the proof applies without any uniform bound on the starting cone. Bounded conservative data can have infinite kinetic energy. On $(0,1)$ take $(\rho_0,m_0)=(x^2,1)$ and put vacuum elsewhere. The kinetic integral is infinite, so a weak initial trace with a bounded energy near zero is impossible.
+
+\paragraph{What is selected.}
+Lemma~\ref{selection} chooses a deterministic homogeneous path
+between updates. Proposition~\ref{jointclosure} and the construction
+following it choose a joint law on a fixed interval. These choices
+have different domains. In particular, Proposition~\ref{cutlaw}
+recovers a continuation law at almost every deterministic cut for
+each given law. An arbitrary stopping time may select an exceptional
+trace. The construction does not give a transition semigroup or
+pathwise uniqueness.
+
+\paragraph{Infinite spatial rank in B.}
+The modes $B_k=2^{-k}\sin(kx)(1+|u|+r)$ meet \eqref{growth}. Replacing the last factor by $(L-|u|-r)_+$ gives \eqref{cone}. Wherever the common positive weight times $\rho$ is nonzero on a set of positive measure, every finite subset of the weighted sine modes is linearly independent, by analyticity of trigonometric polynomials. The covariance of the spatially tested force thus has unbounded rank
+on that set. Another example is $B_k=\ind_{[k,k+1)}(x)$, for which the pointwise square sum is bounded although the sum of the squared suprema diverges.
+
+\paragraph{Infinite rank and infinite variation in J.}
+Fix $\zeta\ge0$. Let marks be $(j,l,\pm)$,
+$j,l\ge1$, with rates $1/2$ per sign, and take
+\[
+ h(t,x,\rho,u;j,l,\pm)=
+ \pm(1+t)^{-\zeta}2^{-j}l^{-1}\sin(jx)(L-|u|-r)_+ .
+\]
+For each $j$ the driver $\sum_l l^{-1}(N_{jl}^+-N_{jl}^-)$
+converges as a square-integrable martingale. Its sum of absolute
+jumps on any positive deterministic interval diverges almost surely because
+the centered sum of the two weighted counts converges by summable
+variances while the sum of their means diverges. The covariance
+in the spatial variable has infinite rank on any nontrivial interior
+gas set by the same independence argument. This is also a linear
+coupling to an $\ell^2$-valued pure-jump L\'evy process. Indeed take
+the L\'evy measure with mass $1/2$ at each point
+$\pm 2^{-j/2}l^{-1} e_j$, where $(e_j)$ is the standard basis.
+Its second moment is $\sum_{j,l}2^{-j}l^{-2}<\infty$.
+The functional with coordinates
+$(1+t)^{-\zeta}(L-|u|-r)_+\,2^{-j/2}\sin(jx)$ is bounded on
+$\ell^2$, and its action on these marks gives precisely the shifts
+above. The noise has no Gaussian component.
+
+\paragraph{Why the cone hypothesis matters.}
+For $B_1=\sigma(1+t)^{-\zeta}$ with $\sigma\ne0$, $\zeta\ge0$, with the other modes zero, the total momentum satisfies $\dd P=-\alpha P\dd t+\sigma M(1+t)^{-\zeta}\dd W^1$. To see this, remove spatial cutoffs by the bounds for the momentum flux and use the mass identity and the isometry. For deterministic data $P(t)$ is Gaussian with variance
+$\sigma^2M^2\int_0^t e^{-2\alpha(t-s)}(1+s)^{-2\zeta}\dd s>0$
+at every positive time. A deterministic bound $|u|\le L$ would imply $|P|\le LM$, a contradiction. Even for bounded data an unrestricted simultaneous assertion for arbitrarily fast growing entropies needs a separate argument.
+In J the same obstruction holds with one active rate-one compensated count
+instead of $W^1$. On a fixed positive interval each jump contributes
+with the same sign and with size bounded below at its right endpoint
+after exponential filtering. The count has unbounded support whereas
+the compensator is deterministic. A variance bound alone cannot ensure the invariant region
+required by Corollary~\ref{bridge}.
+% --- sections/10.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+% Section 10  |  Large jumps and stable forcing
+
+\section{Large jumps and stable forcing}\label{sec:large}
+
+\subsection{The choice of compensation}
+
+A finite number of large jumps on a bounded time interval can produce
+infinite expected energy. The entropy equation must then distinguish
+the compensator of momentum from the compensator of its nonlinear
+entropy. We give a construction which never subtracts a divergent
+entropy compensator.
+
+On the standard Borel mark space let $\mathfrak w\colon Z\to(0,\infty)$ be a
+measurable size function. Put
+\[
+ S_0=\{\mathfrak w\le1\},\qquad L_0=\{\mathfrak w>1\},\qquad
+ \int_Z(1\wedge \mathfrak w^2)\,\dd\nu<\infty .
+\]
+Suppose $h(t,x,\rho,u,z')$ is jointly Borel and, for almost every
+$(t,x,z')$, continuous in the state on gas. Outside a single null set in
+$(t,x,z')$ assume for all gas states, on
+$0\le t\le T$, that
+\begin{equation}\label{large:env}
+ |h(t,x,\rho,u,z')|\le C_T \mathfrak w(z')\Lambda .
+\end{equation}
+We allow two conventions. For raw large jumps
+set $b_L=0$. For compensated large jumps require
+\[
+ b_L(t,x,\rho,u)=\int_{L_0}h(t,x,\rho,u,z')\,\dd\nu ,
+ \qquad \int_{L_0}\mathfrak w\,\dd\nu<\infty .
+\]
+We write $b_L$ only with the convention just chosen.
+For a generator $g$ define the following work, interpreted after
+spatial testing and evaluated at predictable left states.
+\begin{align}
+ \dd\mathcal W_g
+   ={}&\int_{S_0}D_hg\,\widetilde N(\dd t,\dd z')
+      +\bigg(\int_{S_0}R_hg\,\dd\nu\bigg)\dd t \notag\\
+     &+\int_{L_0}D_hg\,N(\dd t,\dd z')-A_g b_L\,\dd t .
+ \label{large:work}
+\end{align}
+With $g(v)=v$ this gives the new forcing in the momentum equation,
+and the mass equation is unchanged. With $g(v)=v^2/2$ the last line
+contains a finite random sum of energy increments and the drift
+$-\rho u b_L\,\dd t$. It requires no second moment on $L_0$.
+
+\begin{theorem}[General marked forcing]\label{large}
+Assume \eqref{data}, \eqref{large:env}, the hypotheses just stated
+and $\alpha\ge0$. There is a global martingale entropy solution in
+the sense of Definition~\ref{solution} with the changes to work and
+integrability specified below. Future increments of $N$ are
+independent of the past in the solution filtration.
+The mass, distributional paths, strong initial traces and jump rule
+are as in Theorem~\ref{mainJ}. The identity \eqref{entropy} holds
+with its two noise terms replaced by the integral of
+$\phi\,\dd\mathcal W_g$ in space and time. The small-jump martingale
+after spatial testing is locally square integrable. The large-jump
+integral is a finite sum on every bounded time interval.
+
+The same adapted kinetic defect $\mu\ge0$ serves all $C^2$ generators
+of polynomially bounded curvature. It has no time atom at zero or at
+any point of $N$. For even $p\ge2$ put
+\[
+ D_p(t)=\int_{[0,t]\times\R^2}g_p''(\xi)\,\dd\mu,\qquad
+ g_p(v)=(1+v^2)^{p/2}.
+\]
+For every $T<\infty$, almost surely
+\begin{equation}\label{large:path}
+ \sup_{t\le T}H_p(U(t))+D_p(T)<\infty .
+\end{equation}
+The spatially integrated balances for $g_p$ and $v^2/2$ hold with
+right-continuous balance values. If $U_0=\mathcal R U_0$ and
+$h(t,-x,\rho,-u,z')=-h(t,x,\rho,u,z')$ on gas for almost every
+$(t,x,z')$, the solution can be chosen reflection invariant pathwise.
+No symmetry of the mark law is needed.
+For the constructed solution, on a fixed strip $[0,T]$ conditioned
+on absence of points with $\mathfrak w>R$ for a fixed integer $R\ge2$, the
+quantity in \eqref{large:path} has moments of all finite orders.
+The conditional bound can depend on $R$ and $T$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Couple all cutoffs before taking limits.}
+For integers $R\ge2$ retain the physical points with $\mathfrak w\le R$,
+and keep the full drift $-b_L$ at every cutoff. We need agreement
+of these solutions until the first deleted point. Since pathwise
+uniqueness is unavailable, separate choices of martingale solutions
+at the different cutoffs would not justify such an agreement.
+
+Use a common Poisson measure $N$ in all the approximations. At time
+$t$ include all its counts through $t$ in the filtration. At level $j$ use the physical
+marks in $S_j\cup L_R$, where
+\[
+ S_j=\{1/j\le \mathfrak w\le1\},\qquad L_R=\{1<\mathfrak w\le R\}.
+\]
+Use one additional independent clock of rate $1/\delta_j$ shared
+by all $R$, with update
+\[
+ a_j=-\delta_j\left(\alpha u+\int_{S_j}h\,\dd\nu+b_L\right).
+\]
+The integral over $S_j$ is finite since $\nu(S_j)<\infty$.
+Set $B_j=1+\int_{S_j}\mathfrak w\,\dd\nu+
+\int_{L_0} \mathfrak w\,\dd\nu$ in the compensated convention, omitting the
+last integral entirely in the raw convention. Choose
+$\delta_j\downarrow0$ so that $\delta_j B_j^2\le1/j$.
+Then $|a_j|\le C_T\delta_jB_j\Lambda$ on each fixed strip.
+All approximations use the same Borel homogeneous selection and
+the least sufficient positive integer cone at every restart.
+The updates use the predictable versions constructed in
+Section~\ref{sec:split}. For fixed $j,R$ there are only finitely
+many restarts on $[0,j]$
+and every new cone is finite. Use the notation $U_{j,R}$ for this
+process. If
+\[
+ \tau_R=\inf\{t>0:N((0,t]\times\{\mathfrak w>R\})>0\},
+\]
+then $U_{j,R}=U_{j,R'}$ on $[0,\tau_R)\cap[0,j]$ for $R'\ge R$.
+Indeed, the ordered restarts and all updates agree there.
+The homogeneous selection is the same even when the next retained
+event after the observation interval differs.
+
+\emph{Step 2. Uniform bounds at fixed $R$.}
+Let $p$ be sufficiently large for $g$, so that $|g''(v)|\le
+C_g(1+|v|)^{p-2}$. For $g=g_p$ use this same $p$.
+Taylor's formula applied to the auxiliary clock gives
+\begin{align}
+ &\int_{S_j\cup L_R}D_hg\,\dd\nu+\delta_j^{-1}D_{a_j}g \notag\\
+ &\qquad= -\alpha u A_g - A_g b_L
+   +\int_{S_j}R_hg\,\dd\nu+\int_{L_R}D_hg\,\dd\nu+e_j ,
+ \qquad |e_j|\le C_{T,g}\delta_j B_j^2\rho\Lambda^p .
+ \label{large:cancel}
+\end{align}
+In particular the first-order term on $S_j$ cancels before any
+estimate, and no truncated large-mark mean replaces $b_L$.
+For $\mathfrak w\le R$ one has
+\[
+ |D_hg|\le C_{T,R,g}\mathfrak w\rho\Lambda^p,\qquad
+ |R_hg|\le C_{T,R,g}\mathfrak w^2\rho\Lambda^p .
+\]
+Every power of $\mathfrak w$ of order at least two is integrable on $\{\mathfrak w\le R\}$. The drift in \eqref{large:cancel} is bounded by
+$C_{T,R,g}\rho\Lambda^p$. After testing in space by a function
+bounded by one, the clock contributes at most
+$C_{T,g,q}\delta_j^{q-1}B_j^q H_p^q$ to the order-$q$ jump estimate
+for $q\ge2$. In particular its quadratic cost tends to zero after
+integration and expectation once \eqref{unif} is available.
+For each $j,R$ all moments are initially justified by the finite
+Poisson count argument of Lemma~\ref{mom}. Applying that lemma's
+maximal inequality and Gronwall argument with the preceding bounds
+gives \eqref{unif} and \eqref{tail} uniformly in $j$ at fixed $R$.
+
+The compactness estimates of Section~\ref{sec:compact} now apply.
+Indeed for compact generators the drift has the bound
+$C_{T,R,g}\rho\Lambda^2$ and the squared noise coefficient is at most
+$C_{T,R,g}\rho^2\Lambda^4$, including the clock. These are precisely
+the bounds for the finite variation and time Fourier estimates.
+The conserved variables satisfy the stopping-time estimates there,
+with $-\alpha m-\rho b_L+\int_{L_R}\rho h\,\dd\nu$ as momentum drift.
+In particular there is no jump at a fixed deterministic time in
+any limiting state.
+
+\emph{Step 3. Joint limit and consistency.}
+Take the countable product over $R$ of the state spaces used in
+Section~\ref{sec:compact}, together with one copy of the driver
+counts on a generating ring. Include $S_j$, $L_R$ and $\{\mathfrak w>R\}$
+in the ring. Coordinate tightness gives joint tightness by choosing
+compact sets with summable exceptional probabilities. Pass to a
+represented subsequence, writing $U_R,N$ for the limits. The
+conditional characteristic function argument of
+Section~\ref{sec:compact} applies with finitely many past state
+coordinates at a time. It yields the Poisson property in the
+completed right-continuous filtration of \emph{all} $U_R$ and $N$.
+
+For every positive rational $t$, the count of $\{\mathfrak w>R\}$ through $t$
+converges almost surely and hence is eventually equal to its limiting
+integer value. The state evaluations also converge at rational times.
+Thus on $\{\tau_R>t\}$ all limiting states $U_{R'}$, $R'\ge R$,
+agree with $U_R$ through $t$, first on rational times and then
+everywhere by the path properties. Taking the countable intersection
+gives agreement on $[0,\tau_R)$ and of the left traces at $\tau_R$.
+
+For completeness the finite-cutoff work can be identified in this
+same filtration. On $\mathfrak w\le R$, the bounds for $D_hg$ and $R_hg$,
+together with gas continuity and domination in the mark, imply
+continuity into $L^2(\nu)$ and $L^1(\nu)$, respectively. On each
+bounded kinetic range the omitted small-mark costs tend to zero
+by $\int_{\{\mathfrak w<1/j\}}\mathfrak w^2\,\dd\nu\to0$. For larger states use
+\eqref{ab} with a higher power, exactly as in
+Section~\ref{sec:identify}. The term $b_L$ is continuous on gas by
+domination whenever it is present. Consequently the deterministic
+terms converge in local product $L^1$ and the tested physical work
+coefficients in product $L^2$. The delayed step approximation of
+Section~\ref{sec:identify} uses only past states and the common
+counts, so it identifies all the integrals. The clock errors vanish
+by Step 2. Reuniting the compensated integral on $L_R$ with the
+last physical drift in \eqref{large:cancel} gives the raw sum on
+$L_R$, leaving $-A_g b_L$ unchanged.
+
+At fixed $R$, the primitive in Section~\ref{simult} applies since
+$|h|\le C_T R\Lambda$ on retained marks and their square envelope is
+integrable. The additional linear drift is bounded by $C_{T,g}\rho\Lambda^p$,
+and the retained large-jump drift by $C_{T,R,g}\rho\Lambda^p$.
+It follows that there is a common kinetic defect $\mu_R$ for all
+generators with the bounds \eqref{bound} at this cutoff.
+The spatial cutoff argument of Section~\ref{last} applies also to
+$g_p$, since $|q_{g_p}|\le C_p\rho\Lambda^{p+1}$ and the next even
+state moment is available. The global balance has the form
+\begin{align}
+ H_{p,R}^+(t)+D_{p,R}(t)
+   &=H_p(U_0)-\alpha\int_0^t\!\!\int u A_{g_p}\,\dd x\,\dd r
+      +\int_{(0,t]}\!\!\int\dd\mathcal W_{g_p,R}\,\dd x ,
+ \label{large:balance}
+\end{align}
+where the subscript $R$ on the work restricts only the large-jump
+sum in \eqref{large:work}. In this formula and below the space
+integral is taken in each predictable coefficient before stochastic
+integration. The c\`adl\`ag balance value $H_{p,R}^+$ agrees with
+$H_p(U_R)$ almost everywhere in time and dominates it at all right
+traces by lower semicontinuity. Its left limit dominates the
+left-state entropy. Taking $g(v)=v^2/2$ gives the energy version.
+The proof of Section~\ref{last} yields the strong initial trace and
+the absence of defect atoms at the retained Poisson points. The
+affine identities give \eqref{atom} there, with no other jumps.
+
+\emph{Step 4. Remove the cutoff.}
+For $R'\ge R$ the left states through $\tau_R$ agree. Stopping the
+small-jump integrals at $\tau_R$ therefore gives equal integrals
+for the two cutoffs by the isometry. The raw sums agree strictly
+before $\tau_R$, and so do the finite variation terms. Taking a
+countable determining set of tests in the entropy identities on
+rational intervals ending before $\tau_R$ gives
+\[
+ \mu_{R'}\big|_{[0,\tau_R)\times\R^2}
+     =\mu_R\big|_{[0,\tau_R)\times\R^2}.
+\]
+This step uses equality of stopped stochastic integrals. Equality
+of integrands on a future event alone would not justify the passage.
+
+Almost surely $\tau_R\uparrow\infty$ because each compact time
+interval has only finitely many large marks, each of finite size.
+The fields $U_R$ and the restrictions of $\mu_R$ thus stabilize on
+each compact time interval. Their limits are adapted. Equivalently,
+at a fixed time $t$ use the first integer $R$ with $\tau_R>t$, a
+choice measurable at $t$. The predictable pre-event representatives
+are the corresponding left limits. Stopping at $\tau_R\wedge R$
+localizes the small-jump work in $L^2$, since its integrand through
+that stopping time is the one of the $R$th solution. On every
+strictly earlier interval all identities, including
+\eqref{large:balance}, pass by stabilization. This proves
+\eqref{large:path} and the asserted path and trace properties.
+The filtration may be reduced to the usual augmentation of that
+of $U$ and $N$, since the tests recover the defect and the
+integrals are driven by $N$ with these predictable states.
+Finally each restart and the compensating drift preserve reflection
+under the stated assumptions. Reflection passes to each joint
+limit and to the stabilized solution.
+
+\emph{Step 5. Conditional estimates on a fixed strip.}
+Let $F_{R,T}=\{\tau_R>T\}$, of probability
+$\exp(-T\nu\{\mathfrak w>R\})>0$. By stabilization, for every measurable
+event $F\subset F_{R,T}$ of positive probability and $1\le q<\infty$,
+\[
+ \E\!\left[\left(\sup_{t\le T}H_p(U(t))+D_p(T)\right)^q
+           \,\middle|\,F\right]
+ \le \frac{\E[(\sup_{t\le T}H_p(U_R(t))+D_{p,R}(T))^q]}{\Prob(F)}
+ <\infty .
+\]
+There is a separate requirement for identifying a compensator under
+conditioning. For a deterministic measurable partition of
+$(0,T]\times Z$ into two parts, reveal the points of the second
+part at time zero. The first restriction still has independent
+future increments and its original intensity on the first part.
+Indeed, future restrictions are jointly independent of the original
+past and independent of each other. Factorization on cylinders and
+a monotone class argument give the assertion, also under conditioning
+on any positive-probability event measurable in the second restriction.
+In particular, given $F_{R,T}$, the points with $\mathfrak w\le R$ have their
+usual intensity on the strip. For the small-mark integrals this
+identifies the same versions by predictable simple approximation
+in the isometry at fixed $R$ and absolute continuity of the conditional
+law. In the compensated convention the full deterministic coefficient
+$b_L$ in the equation is still retained. The moment inequality alone
+does not preserve a compensator under arbitrary conditioning.
+\end{proof}
+
+\subsection{Symmetric stable acceleration}
+
+Let $E$ be a separable real Hilbert space, $S$ its unit sphere, and
+$\Sigma$ a nonzero finite symmetric measure on $S$. Write $s\in(1,2)$
+for the stability index, keeping $\alpha$ for damping. In polar
+coordinates the mark law is
+\[
+ z'=w\vartheta,\qquad
+ \nu(\dd z')=w^{-1-s}\,\dd w\,\Sigma(\dd\vartheta),\qquad w>0 .
+\]
+The $E$-valued process
+\[
+ L_t=\int_{(0,t]\times\{w\le1\}}z'\,\widetilde N(\dd r,\dd z')
+       +\int_{(0,t]\times\{w>1\}}z'\,N(\dd r,\dd z')
+\]
+has square-integrable small jumps and integrable large jumps.
+The velocity increment is $h=(\mathcal G(t,x,\rho,u),z')_E$, with $\mathcal G$
+Borel, continuous on gas for almost every $(t,x)$ and satisfying
+$\|\mathcal G\|_E\le C_T\Lambda$ through $T$.
+
+\begin{corollary}[Stable noise]\label{stable}
+Under \eqref{data}, all conclusions of Theorem~\ref{large} hold
+for the acceleration $(\mathcal G,\dd L)_E$. The entropy work is
+\eqref{large:work} with $b_L=0$. The reflection conclusion holds
+if the initial state is symmetric and
+$\mathcal G(t,-x,\rho,-u)=-\mathcal G(t,x,\rho,u)$ on gas.
+\end{corollary}
+\begin{proof}
+Use $\mathfrak w=w$. The radial integrals for the small square and the large
+first moment are $(2-s)^{-1}$ and $(s-1)^{-1}$, respectively.
+Symmetry makes the large linear compensator vanish. The nonlinear
+large-jump sum is retained.
+\end{proof}
+
+\begin{proposition}[Sharp moment threshold]\label{stable:mom}
+For the solution of Corollary~\ref{stable}, every even $p\ge2$
+and $T>0$,
+\[
+ \E\!\left[\left(\sup_{t\le T}H_p(U(t))+D_p(T)\right)^\beta\right]
+ <\infty \qquad\text{if }0<\beta<s/p .
+\]
+Suppose moreover that
+\begin{equation}\label{stable:exp}
+ \int\rho_-|(\mathcal G(t,x,\rho_-,u_-),\vartheta)_E|^p\,\dd x>0
+\end{equation}
+on a set of positive $\dd\Prob\,\dd t\,\Sigma(\dd\vartheta)$ measure
+through $T$. If $p\beta\ge s$, then
+$\E[(\sup_{t\le T}H_p(U(t)))^\beta]=\infty$.
+If \eqref{stable:exp} holds only on a null set, the combined
+quantity $\sup_{t\le T}H_p(U(t))+D_p(T)$ has all positive moments.
+Thus for any $\beta>0$ its $\beta$th moment is finite exactly when
+$p\beta<s$ or there is zero exposure in this sense.
+\end{proposition}
+\begin{proof}
+Use the stabilized balance \eqref{large:balance} and put
+$Y=H_p^++D_p$. The defect cancels from $\dd Y$.
+Since $H_p^+$ dominates the state value, $Y\ge M$ and
+$H_p(U(t-))\le Y_{t-}$. The damping drift is nonpositive because
+$\eta_{g_p}$ is even and convex in $u$ at fixed density.
+The spatially integrated small-mark Taylor remainder, integrated
+also in intensity, is bounded by $C_TY_{t-}$, while the absolute
+spatially integrated jump is at most $C_T w Y_{t-}$ for $w\le1$.
+For $w>1$ the update gives $Y_t\le C_T(1+w)^pY_{t-}$.
+To justify the change of variables also in the compensators, let
+$F(w,\vartheta)$ be the spatially integrated $D_hg_p$ at a
+candidate mark and denote its updated state by $U^w$. Then
+\[
+ Y_{t-}+F(w,\vartheta)
+  =Y_{t-}-H_p(U(t-))+H_p(U^w)\ge M .
+\]
+All increment bounds thus apply to predictable candidate marks.
+Both arguments of the concave power stay in $[M,\infty)$, where
+its first two derivatives are bounded.
+
+Fix $0<\delta<s/p<1$. In the jump formula for $Y^\delta$
+the small-jump concavity correction is nonpositive. The positive
+part of the large-jump drift is bounded by
+\[
+ C_T Y_{t-}^\delta
+      \int_1^\infty (1+w)^{p\delta}w^{-1-s}\,\dd w .
+\]
+The integral is finite. Localize first at levels of $Y$, so the
+transformed large-jump increments have integrable compensator and
+the small-jump martingale is square integrable. Consequently, for
+some deterministic $C=C(T,p,\delta)$,
+\begin{equation}\label{stable:super}
+ e^{-Ct}Y_t^\delta\quad\text{is a nonnegative supermartingale on }[0,T].
+\end{equation}
+Indeed the stopped drift is nonpositive and conditional Fatou
+removes the stops. For $0<\beta<\delta$ its weak maximal bound,
+integrated to the power $\beta/\delta<1$, proves the upper assertion since
+$\sup H_p+D_p(T)\le2\sup Y$.
+
+For the converse let $J_{t-}$ count earlier marks with radius greater
+than one. Choose $k$ so that \eqref{stable:exp} still holds on a
+positive-measure set with $J_{t-}\le k$. For the predictable update
+$U^w=(\rho_-,m_-+w\rho_-(\mathcal G,\vartheta)_E)$, Fatou's lemma
+gives
+\[
+ \liminf_{w\to\infty} w^{-p}H_p(U^w)
+ \ge \int\rho_-|(\mathcal G,\vartheta)_E|^p\,\dd x .
+\]
+Compensate the nonnegative predictable function
+$\ind_{\{J_{t-}\le k,\,w>1\}}H_p(U^w)^\beta$. Its integral in the
+radial variable diverges on the indicated set since
+$\int_1^\infty w^{p\beta-1-s}\,\dd w=\infty$. Thus the expected
+sum of post-jump entropies raised to the power $\beta$ over the
+first $k+1$ large marks through $T$ is infinite. By the jump rule
+this sum is bounded by $(k+1)(\sup_{t\le T}H_p(U(t)))^\beta$,
+which proves the lower assertion, including the endpoint.
+
+Finally, at zero exposure the projected acceleration vanishes
+$\rho_-\,\dd x$-almost everywhere for
+$\dd\Prob\,\dd t\,\Sigma(\dd\vartheta)$-almost every triple.
+The small-jump remainder vanishes and the small-jump work is zero
+by the localized isometry. By compensation of the indicator of
+nonzero exposure no actual large point changes $H_p$ either.
+The remaining drift of $Y$ is nonpositive. Hence the combined
+quantity is bounded by $2H_p(U_0)$ on the strip. This proves the
+equivalence. The lower bound here uses a time supremum.
+The next proof recovers the same threshold at a prescribed time.
+\end{proof}
+
+% --- sections/10-03.tex ---
+% Section 10.3  |  Moments and tails at a prescribed time
+
+\subsection{Moments and tails at a prescribed time}
+
+A large jump can be followed by dissipation before the observation
+time. To control what remains, we test momentum with monotone
+weights in the mass variable. The sign of the pressure contribution
+then gives a conditional first-moment bound from below. A conditional
+moment of order strictly between $1$ and $s$ controls the probability
+that the terminal value is large.
+
+\begin{proposition}[Terminal moments and a tail lower bound]\label{stable:terminal}
+Fix the solution of Corollary~\ref{stable}, a deterministic $T>0$,
+an even integer $p\ge2$ and $\beta>0$. Then
+\[
+ \E[H_p(U(T))^\beta]<\infty
+ \quad\Longleftrightarrow\quad
+ p\beta<s\ \text{ or \eqref{stable:exp} holds only on a null set
+ through }T .
+\]
+The reference measure is $\dd\Prob\,\dd t\,\Sigma(\dd\vartheta)$.
+Under positive exposure, i.e., when \eqref{stable:exp} holds on a
+set of positive measure, one has
+\begin{equation}\label{stable:lower}
+ \liminf_{y\to\infty}y^{s/p}\Prob\{H_p(U(T))>y\}>0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The upper moment bounds follow from Proposition~\ref{stable:mom}.
+Assume positive exposure. Put $C(t,x)=\int_{-\infty}^x\rho(t,y)\,\dd y$.
+For a smooth nondecreasing function $\psi$ on $[0,M]$ write
+\begin{align*}
+ Q_t&=e^{\alpha t}\int\psi(C(t,x))m(t,x)\,\dd x,\\
+ A_\psi(t,\vartheta)
+ &=\int\psi(C(t,x))\rho_-(t,x)
+       (\mathcal G(t,x,\rho_-,u_-),\vartheta)_E\,\dd x .
+\end{align*}
+Narrow continuity of the mass and absence of spatial atoms give
+continuity of $C$ in the uniform norm. Indeed, partition the line
+at finitely many continuity points of a given distribution function
+with arbitrarily small mass between consecutive points, including
+the tails, and use monotonicity. The family of mass measures on the
+strip is tight pathwise. The momentum tail is bounded by the square
+root of the mass tail times $(\int\rho u^2)^{1/2}$. Thus the weak
+momentum paths, by uniform approximation of continuous tests on
+compact sets, give a c\`adl\`ag $Q$ with the indicated left-state
+interpretation. In particular $A_\psi$ is predictable.
+
+\paragraph{The weighted balance.}
+With compensation of the linear work over all radii we have
+\begin{equation}\label{stable:weighted}
+ \dd Q_t=\kappa e^{\alpha t}\int\psi'(C)\rho^{\gamma+1}\,\dd x\,\dd t
+       +\int_Z e^{\alpha t} w A_\psi(t,\vartheta)
+                           \,\widetilde N(\dd t,\dd z').
+\end{equation}
+To justify the formula, first work with $U_R$ at a fixed integer
+mark cutoff $R\ge2$. Use the spatial convolution and compact test
+$\zeta$ of \eqref{press}. The time derivative of $C^\eps$ is $-m^\eps$,
+so the product with $e^{\alpha t}\psi(C^\eps)$ cancels damping
+and leaves, apart from the exponential, the spatial drift
+\[
+ \int\zeta\psi'(C^\eps)
+  \big[\rho^\eps F^\eps-(m^\eps)^2\big]\,\dd x
+ +\int\zeta'\psi(C^\eps)F^\eps\,\dd x,
+ \qquad F=\rho u^2+\kappa\rho^\gamma .
+\]
+The fixed-cutoff moment bounds give the local $L^2$ estimates of
+\eqref{press}. Thus the products converge in $L^1$, and the bounded
+multipliers converge by dominated convergence against the limiting
+products. The surviving product is $\rho F-m^2=\kappa\rho^{\gamma+1}$.
+The same approximation in the Poisson isometry applies to the work,
+since $\int_{\{w\le R\}}w^2\,\dd\nu<\infty$. Remove the spatial
+cutoff using $\int\rho^{\gamma+1}\le C H_j$ for any even
+$j\ge\gamma/\theta$, $\int F\le c H_2$ and
+$\int\rho\Lambda\le c M^{1/2}H_2^{1/2}$, with cutoffs increasing to
+one and derivatives tending uniformly to zero. This proves the
+identity at fixed $R$, first at rational times and then by path
+regularity.
+
+On $[0,\tau_R)$ the raw large sums agree with those of the
+stabilized solution. Every symmetric radial truncation of the
+large linear compensator vanishes. The small integrals agree
+when stopped at $\tau_R$ by equality of the predictable states
+through that time. Letting $R$ increase proves
+\eqref{stable:weighted}, since $\tau_R\uparrow\infty$ almost surely.
+The work is a local martingale by the two radial integrals in
+Corollary~\ref{stable} and the bound on $\int\rho\Lambda$.
+
+\paragraph{A weight detecting positive impulses.}
+There is a single $\psi$ with $A_\psi>0$ on a set of positive
+product measure. To see this use the countable family
+$\psi_j(y)=y^j$ indexed by the nonnegative integers. For each atomless mass measure
+$\rho_-\,\dd x$, $C$ sends it to Lebesgue measure on $(0,M)$.
+Its generalized inverse recovers $x$ almost everywhere for that
+mass measure, including when the support has gaps. If all the
+$A_{\psi_j}$ vanish at a triple, the projected acceleration pulled
+back by the inverse belongs to $L^1(0,M)$ and annihilates every
+polynomial. Density in $C([0,M])$ forces it to vanish almost
+everywhere. Countability now selects one $j$ by positive exposure,
+and symmetry of $\Sigma$ selects the positive sign.
+
+\paragraph{Conditional estimates.}
+For $1<a<s$, Proposition~\ref{stable:mom} with index $2$ gives
+$\E\sup_{t\le T}|Q_t|^a<\infty$ by Cauchy--Schwarz.
+The increasing drift in \eqref{stable:weighted} makes $Q$ a
+submartingale. Indeed, stop the local martingale and the continuous
+drift at integrable levels and pass to the limit in the stopped
+conditional inequalities by this maximal bound. Write
+$Y_2=H_2^++D_2$. The supermartingale estimate
+\eqref{stable:super} with $p=2$ and $\delta=a/2$, together with
+$|Q_t|^2\le c Y_2(t)$, yields for every stopping time $\sigma\le T$
+\begin{equation}\label{stable:conditional}
+ \E[Q_T^+\mid\F_\sigma]\ge Q_\sigma^+,\qquad
+ \E[|Q_T|^a\mid\F_\sigma]\le c_{T,a,\psi,M}Y_2(\sigma)^{a/2}.
+\end{equation}
+Here $Q^+=\max(Q,0)$. The superscript on $H_2^+$ denotes its
+right-continuous balance value.
+
+\paragraph{Selection of the jump.}
+Let $J_{t-}$ count the earlier marks with $w>1$. For some $d>0$,
+$K<\infty$ and integer $k$, the predictable set
+\[
+ B=\{A_\psi(t,\vartheta)>d,\quad
+       |Q_{t-}|+Y_2(t-)\le K,\quad J_{t-}\le k\}
+\]
+has positive product measure $b$ on the strip, by countable
+exhaustion. For $x>\max(K,d,1)$ count points in $B$ with
+$3x/d<w\le4x/d$. The number is at most $k+1$, and its expectation
+by compensation is
+\[
+ b\int_{3x/d}^{4x/d}w^{-1-s}\,\dd w
+ =\frac{bd^s}{s}(3^{-s}-4^{-s})x^{-s}.
+\]
+Thus the event $G_x$ that a point is counted has probability at
+least $c x^{-s}$. Let $\sigma$ be the first such time, capped at
+$T$. Then $G_x\in\F_\sigma$. On $G_x$, \eqref{stable:weighted}
+and the update bound in Proposition~\ref{stable:mom} imply
+\[
+ Q_\sigma>2x,\qquad Y_2(\sigma)\le C_T(1+4x/d)^2 K .
+\]
+The upper cutoff on $w$ is needed in the second estimate.
+On this same event, \eqref{stable:conditional} and conditional
+H\"older give
+\[
+ 2x\le\E[Q_T^+\mid\F_\sigma]
+ \le x+C x\,\Prob(Q_T>x\mid\F_\sigma)^{1-1/a}.
+\]
+Consequently $\Prob(Q_T>x)\ge c'\Prob(G_x)\ge c''x^{-s}$ for all
+sufficiently large $x$. Finally,
+\[
+ |Q_T|^p\le e^{p\alpha T}\|\psi\|_\infty^p
+        M^{p-1}\int\rho(T)|u(T)|^p\,\dd x
+       \le c_{\psi,T,M,p}H_p(U(T))
+\]
+by H\"older and Jensen. This yields \eqref{stable:lower} at the
+actual weak trace. Integrating the lower tail proves divergence for
+$p\beta\ge s$, including logarithmic divergence of the lower bound
+at equality.
+\end{proof}
+
+\begin{corollary}[Bounded acceleration coefficient]\label{stable:bounded}
+In the setting of Proposition~\ref{stable:terminal},
+suppose $\|\mathcal G(t,x,\rho,u)\|_E\le K_T$ on gas up to $T$,
+uniformly in the state. Under positive exposure, for all sufficiently
+large $y$,
+\begin{equation}\label{stable:twosided}
+ c y^{-s/p}\le\Prob\{H_p(U(T))>y\}
+ \le\Prob\{\sup_{t\le T}H_p(U(t))+D_p(T)>y\}
+ \le C y^{-s/p}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Only the upper bound remains. At the integer radial cutoff $R\ge2$
+write $Y_{p,R}=H_{p,R}^++D_{p,R}$. By symmetry we can compensate
+all retained jumps and express the noise drift solely by Taylor
+remainders. The pointwise bound
+\[
+ |R_hg_p|\le C\rho\big(w^2\Lambda^{p-2}+w^p\big)
+\]
+has a constant independent of $R$. Damping is nonpositive.
+Integrating over space and $w\le R$ and using H\"older therefore
+bounds the drift of $Y_{p,R}$ from above by
+\[
+ C\big(R^{2-s}Y_{p,R}(t-)^{1-2/p}+R^{p-s}\big)
+ \le C'\big(Y_{p,R}(t-)+R^{p-s}\big).
+\]
+Here constants may depend on $M$, and $(2-s)p/2\le p-s$. For
+$p=2$ the first term is simply $R^{2-s}$. Hence, with $C'$ enlarged
+if necessary, $e^{-C't}(Y_{p,R}+R^{p-s})$ is a nonnegative
+supermartingale. Its maximal inequality and stabilization before
+$\tau_R$ yield
+\[
+ \Prob\{\sup_{t\le T}H_p(U(t))+D_p(T)>y\}
+ \le T\Sigma(S)R^{-s}/s + C_T\big(H_p(U_0)+R^{p-s}\big)/y,
+\]
+since the cutoff quantity is at most $2\sup_{t\le T}Y_{p,R}(t)$.
+Take $R=\lceil y^{1/p}\rceil$.
+\end{proof}
+
+\begin{proposition}[Exact constant for common acceleration]\label{stable:common}
+In Corollary~\ref{stable} let $\mathcal G(t,x,\rho,u)=b(t)$ on gas for a deterministic,
+locally bounded Borel function $b\colon[0,\infty)\to E$. Set
+\[
+ I_T=\int_0^T e^{-s\alpha(T-t)}
+      \int_S |(b(t),\vartheta)_E|^s\,\Sigma(\dd\vartheta)\,\dd t .
+\]
+For every even $p\ge2$ and $T>0$,
+\begin{equation}\label{stable:exact}
+ \lim_{y\to\infty}y^{s/p}\Prob\{H_p(U(T))>y\}
+     =\frac{M^{s/p}}{s} I_T .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $V_0=0$ and $\dd V=-\alpha V\,\dd t+(b(t),\dd L_t)_E$.
+We first show that, almost surely at every time,
+\begin{equation}\label{stable:centered}
+ \int\rho(t)\av{g_p(v-V_t)}\,\dd x\le H_p(U_0).
+\end{equation}
+For a fixed integer $R$, remove marks $w>R$ in both the solution
+and $V$, obtaining $U_R,V_R$. The spatially integrated balances
+for $v^j$, $0\le j\le p$, follow by the spatial cutoff argument
+for \eqref{large:balance}, using the next even moment for the flux.
+Use their right-continuous versions in the polynomial expansion of
+$g_p(v-V_R)$. The product rule of Lemma~\ref{paramlaw} applies
+term by term here without a uniform cone. Indeed, after stopping
+$V_R$ at bounded levels its overshoot is bounded, and the fixed-$R$
+moment estimates control every polynomial factor in the work and
+defect. Each pre-jump balance agrees with its left state at all
+Poisson points by compensation of the predictable exceptional set,
+as in Section~\ref{last}. At each candidate jump $v$ and $V_R$
+receive the same increment, so both the simultaneous difference and
+its linear part vanish. There is no residual jump drift. Thus the
+centered balance value at time $t$ equals
+\begin{align*}
+ H_p(U_0)
+ &-\alpha\int_0^t\!\int\rho_R(u_R-V_R)
+                  \av{g_p'(v_R-V_R)}\,\dd x\,\dd r\\
+ &-\int_{[0,t]\times\R^2}g_p''(\xi-V_R(r))\,\dd\mu_R(r,x,\xi),
+ \qquad v_R=u_R+\rho_R^\theta z .
+\end{align*}
+Both subtracted terms are nonnegative, by evenness and convexity
+after angular averaging and by convexity of $g_p$. The actual
+centered entropy is bounded above by this balance at every time.
+To see this, approach from good times on the right, use right continuity of
+$V_R$ and the uniform polynomial bounds to freeze its value,
+then use weak lower semicontinuity with the frozen translate.
+Remove the stops and stabilize on $[0,\tau_R)$ to obtain
+\eqref{stable:centered}.
+
+Apply the reverse triangle inequality in $L^p$ of the kinetic
+measure at $T$ to the two Euclidean vectors $(1,v)$ and $(0,V_T)$.
+It gives
+\[
+ \left|H_p(U(T))^{1/p}-M^{1/p}|V_T|\right|\le H_p(U_0)^{1/p}.
+\]
+It remains to compute the tail of the scalar integral $V_T$.
+By symmetry and $s>1$ the large contributions have zero mean
+under every symmetric truncation away from zero. The contributions $a=e^{-\alpha(T-t)}w(b(t),\vartheta)_E$ have
+symmetric intensity with mass $I_T x^{-s}/s$ on $\{|a|>x\}$.
+Fix $0<\eta<1$ and $0<\varepsilon<1-\eta$. The centered sum over
+$|a|\le\varepsilon x$ has variance
+$I_T(\varepsilon x)^{2-s}/(2-s)$. By Chebyshev's inequality its
+absolute value exceeds $\eta x$ with probability at most
+$C I_T\eta^{-2}\varepsilon^{2-s}x^{-s}$. The probability of two or more
+points with $|a|>\varepsilon x$ is $O_\varepsilon(x^{-2s})$.
+Outside these two exceptional events, a contribution larger than
+$(1+\eta)x$ in absolute value suffices for $|V_T|>x$, and one
+larger than $(1-\eta)x$ is necessary. Using the Poisson
+probability of at least one point at each threshold, then letting
+$x\to\infty$, $\varepsilon\downarrow0$ and $\eta\downarrow0$
+in that order, gives $x^s\Prob\{|V_T|>x\}\to I_T/s$.
+The deterministic bound on the difference of the two norms proves
+\eqref{stable:exact}, including the case $I_T=0$.
+\end{proof}
+
+\paragraph{An odd acceleration with zero total momentum.}
+Take $E=\R$, $\Sigma(\{1\})=\Sigma(\{-1\})=1/2$,
+$\rho_0=(M/2)\ind_{[-1,1]}$, $u_0=0$ and
+$\mathcal G(t,x,\rho,u)=\operatorname{sgn}(x)$ on gas.
+Choose the reflection-invariant solution of Corollary~\ref{stable}.
+The total momentum vanishes identically and each impulse has zero
+spatial mean with respect to the mass. Nevertheless, taking
+$\psi(y)=y-M/2$ gives at every left state
+\[
+ A_\psi(t,\vartheta)
+ =\vartheta\int_0^M |y-M/2|\,\dd y=\vartheta M^2/4 .
+\]
+Indeed, the mass on either side of zero is $M/2$ and $C$ is
+nondecreasing. Equation~\eqref{stable:weighted} now gives
+\[
+ Q_T=\kappa\int_0^T e^{\alpha t}\!\int\rho^{\gamma+1}\,\dd x\,\dd t
+       +\frac{M^2}{4}\int_0^T e^{\alpha t}\,\dd L_t .
+\]
+The first term is nonnegative. By symmetry and the scalar tail
+calculation above, the second term alone gives
+\[
+ \liminf_{x\to\infty}x^s\Prob\{Q_T>x\}
+ \ge \frac{(M^2/4)^s}{2s}\int_0^T e^{s\alpha t}\,\dd t>0.
+\]
+The matching upper order follows from $|Q_T|^2\le C H_2(U(T))$
+and Corollary~\ref{stable:bounded}. Thus a weighted momentum has
+a power tail of order $x^{-s}$ even though the total momentum is
+zero. Formula~\eqref{stable:twosided} holds for every even $p$.
+No lower bound on the tail of the defect alone is used or implied.
+
+\paragraph{An infinite-rank response with linear growth.}
+Take $E=\ell^2$ and distribute positive summable
+masses equally within each pair $\pm e_j$. Set
+$\mathcal G_j=2^{-j}(1+t)^{-\zeta}\Lambda\sin(jx)$, $\zeta\ge0$.
+Every mode is nonzero almost everywhere on gas and the spatial
+responses have infinite rank by Section~\ref{examples}. Since the
+mass is positive, \eqref{stable:exp} holds. In particular the
+expected mechanical energy is infinite at every deterministic $T>0$,
+since $H_2=M+2\mathcal E$. A deterministic invariant region
+would bound this expectation by a constant depending only on $L$
+and $M$, regardless of the temporal decay exponent.
+
+% --- references.tex ---
+% Finite-mass martingale entropy solutions of the stochastic isentropic Euler equations on the line
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{LPT} P.-L.~Lions, B.~Perthame and E.~Tadmor, \href{https://doi.org/10.1007/BF02102014}{Kinetic formulation of the isentropic gas dynamics and $p$-systems}, \emph{Comm. Math. Phys.} \textbf{163} (1994), 415--431.
+
+\bibitem{LPS} P.-L.~Lions, B.~Perthame and P.~E.~Souganidis, Existence and stability of entropy solutions for the hyperbolic systems of isentropic gas dynamics in Eulerian and Lagrangian coordinates, \emph{Comm. Pure Appl. Math.} \textbf{49} (1996), 599--638.
+
+\bibitem{BV} F.~Berthelin and J.~Vovelle, \href{https://doi.org/10.24033/asens.2386}{Stochastic isentropic Euler equations}, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{52} (2019), 181--254.
+
+\bibitem{CHW} G.-Q.~G.~Chen, F.~Huang and D.~Wang, Global martingale entropy solutions to the stochastic isentropic Euler equations, \href{https://arxiv.org/abs/2512.22719v1}{arXiv:2512.22719v1} (2025).
+
+\bibitem{KTT} J.~Kuan, K.~Tawri and K.~Trivisa, Statistically stationary solutions to the stochastic isentropic compressible Euler equations with linear damping, \href{https://arxiv.org/abs/2510.27079}{arXiv:2510.27079} (2025).
+
+\bibitem{DKTCT} R.~Dai, J.~Kuan, K.~Tawri, S.~\v Cani\'c and K.~Trivisa, Stochastic compressible Euler equations with frictional damping: existence of $L^\infty$ martingale solutions and asymptotic porous medium-like behavior, \href{https://arxiv.org/abs/2603.17348}{arXiv:2603.17348} (2026).
+
+\bibitem{BKM} I.~H.~Biswas, K.~H.~Karlsen and A.~K.~Majee,
+\href{https://doi.org/10.1142/S0219891615500174}{Conservation laws driven by L\'evy white noise}, \emph{J. Hyperbolic Differ. Equ.} \textbf{12} (2015), 581--654.
+
+\bibitem{Aldous} D.~Aldous, Stopping times and tightness, \emph{Ann. Probab.} \textbf{6} (1978), 335--340.
+
+\end{thebibliography}
+\end{document}
